@@ -1,0 +1,66 @@
+{
+  "source_image": "5425061651184034982.jpg",
+  "image_size": [
+    960,
+    1280
+  ],
+  "coordinate_origin": "top_left",
+  "pixel_numbering": "one_based_from_DIN",
+  "complete": false,
+  "measured_strip_lengths": {
+    "A7": null,
+    "A6": null
+  },
+  "anchors": [
+    {
+      "pin": "A7",
+      "pixel": 113,
+      "x": 314,
+      "y": 622,
+      "bits_lsb_first": "00010",
+      "marker_rgb": "white",
+      "pixel_index_zero_based": 112,
+      "status": "manually_decoded_anchor"
+    },
+    {
+      "pin": "A7",
+      "pixel": 129,
+      "x": 189,
+      "y": 585,
+      "bits_lsb_first": "10010",
+      "marker_rgb": "white",
+      "pixel_index_zero_based": 128,
+      "status": "manually_decoded_anchor"
+    },
+    {
+      "pin": "A7",
+      "pixel": 145,
+      "x": 316,
+      "y": 383,
+      "bits_lsb_first": "01010",
+      "marker_rgb": "white",
+      "pixel_index_zero_based": 144,
+      "status": "manually_decoded_anchor"
+    },
+    {
+      "pin": "A6",
+      "pixel": 209,
+      "x": 437,
+      "y": 318,
+      "bits_lsb_first": "01110",
+      "marker_rgb": "green",
+      "pixel_index_zero_based": 208,
+      "status": "manually_decoded_anchor"
+    },
+    {
+      "pin": "A6",
+      "pixel": 241,
+      "x": 712,
+      "y": 491,
+      "bits_lsb_first": "00001",
+      "marker_rgb": "green",
+      "pixel_index_zero_based": 240,
+      "status": "manually_decoded_anchor"
+    }
+  ]
+}

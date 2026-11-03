@@ -1,0 +1,276 @@
+{
+  "index_base": 0,
+  "geometry_node_scheme": "bottom_origin_0_to_15",
+  "strips": {
+    "red": {
+      "pin": "PA7",
+      "measured_length": 159,
+      "nodes": {
+        "13": 23,
+        "12": 27
+      },
+      "transitions": [
+        {
+          "node": 13,
+          "last_index_before": 23,
+          "first_index_after": 24,
+          "surface_after": "horizontal",
+          "source": "user"
+        }
+      ],
+      "node_surfaces": {
+        "12": "horizontal"
+      },
+      "segments": [
+        {
+          "geometry_nodes": [
+            11,
+            10
+          ],
+          "first_index": 28,
+          "last_index": 37,
+          "range_inclusive": true,
+          "source": "user"
+        },
+        {
+          "geometry_nodes": null,
+          "first_index": 38,
+          "last_index": 46,
+          "range_inclusive": true,
+          "source": "user"
+        },
+        {
+          "geometry_nodes": null,
+          "first_index": 47,
+          "last_index": 54,
+          "range_inclusive": true,
+          "source": "user"
+        },
+        {
+          "geometry_nodes": [
+            8,
+            7
+          ],
+          "first_index": 55,
+          "last_index": 70,
+          "range_inclusive": true,
+          "source": "user"
+        },
+        {
+          "geometry_nodes": null,
+          "first_index": 71,
+          "last_index": 94,
+          "range_inclusive": true,
+          "source": "user"
+        },
+        {
+          "geometry_nodes": null,
+          "first_index": 95,
+          "last_index": 111,
+          "range_inclusive": true,
+          "source": "user"
+        },
+        {
+          "geometry_nodes": [
+            5,
+            4
+          ],
+          "first_index": 112,
+          "last_index": 119,
+          "range_inclusive": true,
+          "source": "user"
+        },
+        {
+          "geometry_nodes": null,
+          "first_index": 120,
+          "last_index": 124,
+          "range_inclusive": true,
+          "source": "user"
+        },
+        {
+          "geometry_nodes": null,
+          "first_index": 125,
+          "last_index": 128,
+          "range_inclusive": true,
+          "source": "user"
+        },
+        {
+          "geometry_nodes": null,
+          "first_index": 129,
+          "last_index": 158,
+          "range_inclusive": true,
+          "geometry_type": "arc",
+          "ends_strip": true,
+          "source": "user"
+        }
+      ],
+      "last_index": 158
+    },
+    "blue": {
+      "pin": "PA6",
+      "measured_length": 254,
+      "nodes": {
+        "14": 235,
+        "1": 26
+      },
+      "calibration_start": "strip_end",
+      "segments": [
+        {
+          "geometry_nodes": null,
+          "first_index": 253,
+          "last_index": 236,
+          "range_inclusive": true,
+          "traversal_direction": "decreasing_index",
+          "starts_at_strip_end": true,
+          "source": "user",
+          "geometry_type": "arc"
+        },
+        {
+          "geometry_nodes": [
+            14,
+            15,
+            2
+          ],
+          "first_index": 234,
+          "last_index": 182,
+          "range_inclusive": true,
+          "traversal_direction": "decreasing_index",
+          "geometry_type": "arc",
+          "source": "user"
+        },
+        {
+          "geometry_nodes": null,
+          "first_index": 181,
+          "last_index": 177,
+          "range_inclusive": true,
+          "traversal_direction": "decreasing_index",
+          "source": "user"
+        },
+        {
+          "geometry_nodes": null,
+          "first_index": 176,
+          "last_index": 174,
+          "range_inclusive": true,
+          "traversal_direction": "decreasing_index",
+          "source": "user"
+        },
+        {
+          "geometry_nodes": null,
+          "first_index": 173,
+          "last_index": 165,
+          "range_inclusive": true,
+          "traversal_direction": "decreasing_index",
+          "source": "user"
+        },
+        {
+          "geometry_nodes": null,
+          "first_index": 164,
+          "last_index": 147,
+          "range_inclusive": true,
+          "traversal_direction": "decreasing_index",
+          "source": "user"
+        },
+        {
+          "geometry_nodes": null,
+          "first_index": 146,
+          "last_index": 124,
+          "range_inclusive": true,
+          "traversal_direction": "decreasing_index",
+          "source": "user"
+        },
+        {
+          "geometry_nodes": null,
+          "first_index": 123,
+          "last_index": 108,
+          "range_inclusive": true,
+          "traversal_direction": "decreasing_index",
+          "source": "user"
+        },
+        {
+          "geometry_nodes": null,
+          "first_index": 107,
+          "last_index": 100,
+          "range_inclusive": true,
+          "traversal_direction": "decreasing_index",
+          "source": "user"
+        },
+        {
+          "geometry_nodes": null,
+          "first_index": 99,
+          "last_index": 90,
+          "range_inclusive": true,
+          "traversal_direction": "decreasing_index",
+          "source": "user"
+        },
+        {
+          "geometry_nodes": null,
+          "first_index": 89,
+          "last_index": 81,
+          "range_inclusive": true,
+          "traversal_direction": "decreasing_index",
+          "source": "user"
+        },
+        {
+          "geometry_nodes": null,
+          "first_index": 80,
+          "last_index": 76,
+          "range_inclusive": true,
+          "traversal_direction": "decreasing_index",
+          "source": "user"
+        },
+        {
+          "geometry_nodes": null,
+          "first_index": 75,
+          "last_index": 74,
+          "range_inclusive": true,
+          "traversal_direction": "decreasing_index",
+          "source": "user"
+        },
+        {
+          "geometry_nodes": [
+            13,
+            0,
+            1
+          ],
+          "first_index": 73,
+          "last_index": 27,
+          "range_inclusive": true,
+          "traversal_direction": "decreasing_index",
+          "source": "user",
+          "geometry_type": "arc",
+          "geometry_mapping_source": "inferred_from_order_and_node_1"
+        },
+        {
+          "geometry_nodes": [
+            1
+          ],
+          "first_index": 26,
+          "last_index": 26,
+          "range_inclusive": true,
+          "traversal_direction": "decreasing_index",
+          "source": "user",
+          "geometry_type": "end_face"
+        },
+        {
+          "geometry_nodes": [
+            1,
+            0
+          ],
+          "first_index": 25,
+          "last_index": 0,
+          "range_inclusive": true,
+          "traversal_direction": "decreasing_index",
+          "source": "user",
+          "geometry_type": "arc"
+        }
+      ],
+      "last_index": 253,
+      "node_surfaces": {
+        "14": "end_face",
+        "1": "end_face"
+      }
+    }
+  },
+  "active_calibration_strip": "blue",
+  "calibration_status": "all_indices_partitioned; some_node_associations_approximate"
+}

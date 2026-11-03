@@ -1,31 +1,28 @@
 #include <stdint.h>
 #include "stm32g0xx.h"
+#include "ws2812_parallel.h"
+#include "console_state.h"
+#include "animation.h"
+#include "usb_console.h"
+#include <stdio.h>
 
-#define LED_COUNT 144u
-/* Rainbow load sweep for an external 5 V / 5 A supply.
- * At 100% brightness the repeating 12-pixel rainbow averages about
- * 1.5 active channels: 144 * 30 mA = 4.32 A, plus idle consumption.
- * This is an estimate, not current limiting or temperature protection.
- * Full white would require a different supply budget (up to 8.64 A).
+#define LED_COUNT BLUE_LED_COUNT
+#define FRAME_BITS (LED_COUNT * 24u)
+#define RESET_SLOTS 322u
+#define DMA_SAMPLES ((FRAME_BITS + RESET_SLOTS) * 2u)
+
+_Static_assert(DMA_SAMPLES <= 65535u, "DMA transfer counter overflow");
+
+/* Interleaved TIM3 CCR1 (A6), CCR2 (A7), followed by low reset slots.
+ * DMA accesses TIM3 DMAR, never GPIO: G0 GPIO is on the CPU-only IOPORT bus.
  */
-#define TEST_STAGES 48u
-#define PIXELS_PER_STAGE 3u
-#define MAX_BRIGHTNESS 255u
-#define FRAMES_PER_STAGE 80u
-#define FRAME_DELAY_MS 20u
-
-_Static_assert(TEST_STAGES * PIXELS_PER_STAGE == LED_COUNT,
-               "The final stage must light the entire strip");
-_Static_assert(MAX_BRIGHTNESS <= 255u,
-               "Brightness must fit in one byte");
-#define RESET_BYTES 200u /* 400 us low at 4 MHz, including newer strips. */
-
-static uint8_t frame[LED_COUNT * 15u + RESET_BYTES];
+static uint16_t frame[FRAME_BITS + RESET_SLOTS][2];
 
 static void delay_ms(uint32_t ms)
 {
     while (ms-- != 0u) {
         SysTick->VAL = 0;
+        (void)SysTick->CTRL; /* Clear a stale COUNTFLAG before waiting. */
         while ((SysTick->CTRL & SysTick_CTRL_COUNTFLAG_Msk) == 0u) {
         }
     }
@@ -33,7 +30,7 @@ static void delay_ms(uint32_t ms)
 
 static void init(void)
 {
-    /* Use HSI16 explicitly: APB and SPI source are both 16 MHz. */
+    /* Start on HSI16 before configuring the 64 MHz PLL. */
     RCC->CR |= RCC_CR_HSION;
     while ((RCC->CR & RCC_CR_HSIRDY) == 0u) {
     }
@@ -41,106 +38,198 @@ static void init(void)
     RCC->CFGR &= ~(RCC_CFGR_SW | RCC_CFGR_HPRE | RCC_CFGR_PPRE);
     while ((RCC->CFGR & RCC_CFGR_SWS) != 0u) {
     }
-    SystemCoreClock = 16000000u;
-    SysTick->LOAD = 16000u - 1u;
+    RCC->APBENR1 |= RCC_APBENR1_PWREN;
+    PWR->CR1 = (PWR->CR1 & ~PWR_CR1_VOS) | PWR_CR1_VOS_0;
+    while ((PWR->SR2 & PWR_SR2_VOSF) != 0u) {
+    }
+    FLASH->ACR = (FLASH->ACR & ~FLASH_ACR_LATENCY) | FLASH_ACR_LATENCY_1;
+    while ((FLASH->ACR & FLASH_ACR_LATENCY) != FLASH_ACR_LATENCY_1) {
+    }
+    RCC->CR &= ~RCC_CR_PLLON;
+    while ((RCC->CR & RCC_CR_PLLRDY) != 0u) {
+    }
+    /* HSI16 / 1 * 8 / 2 = 64 MHz; PLLR divisor encoding is divisor - 1. */
+    RCC->PLLCFGR = RCC_PLLCFGR_PLLSRC_HSI |
+                   (8u << RCC_PLLCFGR_PLLN_Pos) |
+                   RCC_PLLCFGR_PLLR_0 | RCC_PLLCFGR_PLLREN;
+    RCC->CR |= RCC_CR_PLLON;
+    while ((RCC->CR & RCC_CR_PLLRDY) == 0u) {
+    }
+    RCC->CFGR = (RCC->CFGR & ~RCC_CFGR_SW) | RCC_CFGR_SW_1;
+    while ((RCC->CFGR & RCC_CFGR_SWS) != RCC_CFGR_SWS_PLLRCLK) {
+    }
+    SystemCoreClock = 64000000u;
+    SysTick->LOAD = 64000u - 1u;
     SysTick->VAL = 0;
     SysTick->CTRL = SysTick_CTRL_CLKSOURCE_Msk | SysTick_CTRL_ENABLE_Msk;
 
     RCC->IOPENR |= RCC_IOPENR_GPIOAEN;
-    RCC->APBENR2 |= RCC_APBENR2_SPI1EN;
-    (void)RCC->APBENR2;
-    GPIOA->MODER = (GPIOA->MODER & ~(3u << 14)) | (2u << 14);
-    GPIOA->OTYPER &= ~(1u << 7);
-    GPIOA->OSPEEDR |= 3u << 14;
-    GPIOA->PUPDR &= ~(3u << 14);
-    GPIOA->AFR[0] &= ~(15u << 28); /* PA7: AF0, SPI1_MOSI. */
-    SPI1->CR1 = SPI_CR1_MSTR | SPI_CR1_SSM | SPI_CR1_SSI |
-                SPI_CR1_BR_0 | SPI_CR1_BIDIMODE | SPI_CR1_BIDIOE;
-    SPI1->CR2 = (7u << SPI_CR2_DS_Pos) | SPI_CR2_FRXTH;
-    SPI1->CR1 |= SPI_CR1_SPE;
+    RCC->AHBENR |= RCC_AHBENR_DMA1EN; /* Also clocks DMAMUX. */
+    RCC->APBENR1 |= RCC_APBENR1_TIM3EN;
+    (void)RCC->APBENR1;
+    GPIOA->BSRR = WS2812_PINS << 16;
+    GPIOA->MODER = (GPIOA->MODER & ~((3u << 14) | (3u << 12))) |
+                   (1u << 14) | (1u << 12);
+    GPIOA->OTYPER &= ~WS2812_PINS;
+    GPIOA->OSPEEDR |= (3u << 14) | (3u << 12);
+    GPIOA->PUPDR &= ~((3u << 14) | (3u << 12));
+    /* AF1: A6=TIM3_CH1, A7=TIM3_CH2. */
+    GPIOA->AFR[0] = (GPIOA->AFR[0] & ~((15u << 24) | (15u << 28))) |
+                    (1u << 24) | (1u << 28);
+
+    TIM3->CR1 = 0;
+    TIM3->DIER = 0;
+    TIM3->CR2 = 0;
+    TIM3->PSC = 0;
+    TIM3->ARR = 79u; /* 80 / 64 MHz = 1.25 us per WS2812 bit. */
+    TIM3->CCMR1 = (6u << TIM_CCMR1_OC1M_Pos) | TIM_CCMR1_OC1PE |
+                   (6u << TIM_CCMR1_OC2M_Pos) | TIM_CCMR1_OC2PE;
+    TIM3->CCER = 0;
+    TIM3->CCR1 = 0;
+    TIM3->CCR2 = 0;
+    /* DMA burst starts at CCR1 (offset 0x34 / 4), two registers per update. */
+    TIM3->DCR = 13u | TIM_DCR_DBL_0;
+    TIM3->EGR = TIM_EGR_UG;
+    TIM3->SR = 0;
+    DMAMUX1_Channel0->CCR = 37u; /* RM0444: TIM3_UP. */
 }
 
-/* GRB, MSB first; 0 -> 10000 (250 ns high), 1 -> 11100 (750 ns). */
-static void encode(uint32_t led, uint8_t r, uint8_t g, uint8_t b)
+static void encode(uint32_t lane, uint32_t led, uint8_t r, uint8_t g, uint8_t b)
 {
-    uint32_t color = ((uint32_t)g << 16) | ((uint32_t)r << 8) | b;
-    uint32_t packed = 0;
-    uint32_t bits = 0;
-    uint32_t out = led * 15u;
-    for (uint32_t bit = 0; bit < 24u; ++bit) {
-        packed = (packed << 5) | ((color & 0x800000u) ? 0x1cu : 0x10u);
-        color <<= 1;
-        bits += 5u;
-        if (bits >= 8u) {
-            bits -= 8u;
-            frame[out++] = (uint8_t)(packed >> bits);
-        }
-    }
+    ws2812_encode(frame + led * 24u, lane, r, g, b);
 }
 
 static void show(void)
 {
-    for (uint32_t i = 0; i < sizeof(frame); ++i) {
-        while ((SPI1->SR & SPI_SR_TXE) == 0u) {
+    TIM3->CR1 = 0;
+    TIM3->DIER = 0;
+    DMA1_Channel1->CCR = 0;
+    TIM3->CCR1 = 0;
+    TIM3->CCR2 = 0;
+    TIM3->CNT = 0;
+    TIM3->EGR = TIM_EGR_UG; /* Load low PWM before connecting AF outputs. */
+    TIM3->SR = 0;
+    DMA1->IFCR = DMA_IFCR_CGIF1;
+    DMA1_Channel1->CPAR = (uint32_t)&TIM3->DMAR;
+    DMA1_Channel1->CMAR = (uint32_t)frame;
+    DMA1_Channel1->CNDTR = DMA_SAMPLES;
+    DMA1_Channel1->CCR = DMA_CCR_DIR | DMA_CCR_PSIZE_0 | DMA_CCR_MSIZE_0 |
+                         DMA_CCR_PL | DMA_CCR_MINC | DMA_CCR_EN;
+    __DMB();
+    TIM3->CCER = TIM_CCER_CC1E | TIM_CCER_CC2E;
+    GPIOA->MODER = (GPIOA->MODER & ~((3u << 14) | (3u << 12))) |
+                   (2u << 14) | (2u << 12);
+    TIM3->DIER = TIM_DIER_UDE;
+    TIM3->CR1 = TIM_CR1_CEN;
+    uint32_t status;
+    do {
+        status = DMA1->ISR;
+    } while ((status & (DMA_ISR_TCIF1 | DMA_ISR_TEIF1)) == 0u);
+    /* Trailing zero-duty slots have already held both outputs low >400 us. */
+    TIM3->CR1 = 0;
+    TIM3->DIER = 0;
+    DMA1_Channel1->CCR = 0;
+    GPIOA->BSRR = WS2812_PINS << 16;
+    GPIOA->MODER = (GPIOA->MODER & ~((3u << 14) | (3u << 12))) |
+                   (1u << 14) | (1u << 12);
+    TIM3->CCER = 0;
+    if ((status & DMA_ISR_TEIF1) != 0u) {
+        for (;;) {
+            __WFI();
         }
-        *(__IO uint8_t *)&SPI1->DR = frame[i];
-    }
-    while ((SPI1->SR & SPI_SR_BSY) != 0u) {
     }
 }
 
-static void clear_strip(void)
+static void draw_points(const console_state_t *state)
 {
-    for (uint32_t i = 0; i < LED_COUNT; ++i) {
-        encode(i, 0, 0, 0);
+    for (uint32_t led = 0; led < LED_COUNT; ++led) {
+        encode(0, led, led == state->red ? 64 : 0, 0, 0);
+        encode(1, led, 0, 0, led == state->blue ? 64 : 0);
     }
     show();
 }
 
-static void encode_rainbow(uint32_t led, uint32_t hue, uint8_t brightness)
+static void print_status(const console_state_t *state)
 {
-    hue %= 1536u;
-    uint8_t up = (uint8_t)(hue % 256u);
-    uint8_t down = 255u - up;
-    uint8_t r = 0, g = 0, b = 0;
-    switch (hue / 256u) {
-    case 0: r = 255; g = up; break;
-    case 1: r = down; g = 255; break;
-    case 2: g = 255; b = up; break;
-    case 3: g = down; b = 255; break;
-    case 4: r = up; b = 255; break;
-    default: r = 255; b = down; break;
+    char text[80];
+    snprintf(text, sizeof(text), "RED(A7)=%u  BLUE(A6)=%u  [0..%u]\r\n",
+             (unsigned)state->red, (unsigned)state->blue, LED_COUNT - 1u);
+    usb_console_write(text);
+}
+
+static void encode_route(uint16_t position, uint32_t rgb)
+{
+    encode(animation_lane(position), animation_index(position),
+           (uint8_t)(rgb >> 16), (uint8_t)(rgb >> 8), (uint8_t)rgb);
+}
+
+static void draw_animation(uint32_t elapsed)
+{
+    for (uint32_t led = 0; led < LED_COUNT; ++led) {
+        encode(0, led, 0, 0, 0);
+        encode(1, led, 0, 0, 0);
     }
-    encode(led, (uint32_t)r * brightness / 255u,
-           (uint32_t)g * brightness / 255u,
-           (uint32_t)b * brightness / 255u);
+    /* Independent clocks: one physical pixel per step, no skipped addresses. */
+    static const uint16_t periods[] = {9, 12, 16, 21, 27, 35};
+    static const uint32_t colors[] = {
+        0xc00000u, 0x00c000u, 0x0000c0u,
+        0xc08000u, 0xc000c0u, 0x00c0c0u
+    };
+    for (unsigned point = 0; point < 6; ++point) {
+        uint16_t position = (elapsed / periods[point] +
+                             point * ROUTE_LED_COUNT / 6u) % ROUTE_LED_COUNT;
+        encode_route(position, colors[point]);
+    }
+    show();
 }
 
 int main(void)
 {
     init();
     delay_ms(1);
-    clear_strip();
-
-    uint32_t position = 0;
-    uint32_t hue = 0;
-    /* Repeat immediately after maximum, preserving motion and colour phase. */
-    for (uint32_t stage = 1; ; stage = stage % TEST_STAGES + 1u) {
-        uint32_t lit = stage * PIXELS_PER_STAGE;
-        uint8_t brightness = (uint8_t)(stage * MAX_BRIGHTNESS / TEST_STAGES);
-        for (uint32_t tick = 0; tick < FRAMES_PER_STAGE; ++tick) {
-            for (uint32_t i = 0; i < LED_COUNT; ++i) {
-                uint32_t offset = (i + LED_COUNT - position) % LED_COUNT;
-                if (offset < lit) {
-                    encode_rainbow(i, hue + offset * 128u, brightness);
-                } else {
-                    encode(i, 0, 0, 0);
-                }
+    console_state_t state = {0, 0};
+    uint32_t elapsed = 0;
+    bool automatic = true, was_connected = false;
+    draw_animation(elapsed);
+    usb_console_init();
+    uint32_t last_step = usb_console_millis();
+    for (;;) {
+        usb_console_task();
+        bool connected = usb_console_connected();
+        if (connected && !was_connected) {
+            usb_console_write("Six fast points: 9/12/16/21/27/35 ms/pixel, no reflections.\r\n"
+                              "a: animation; space: pause; "
+                              "1/2 red; 3/4 blue (manual); 0: restart; ?: status\r\n");
+        }
+        was_connected = connected;
+        int key;
+        while ((key = usb_console_read()) >= 0) {
+            if (key == 'a' || key == '0') {
+                automatic = true;
+                if (key == '0') elapsed = 0;
+                draw_animation(elapsed);
+                last_step = usb_console_millis();
+            } else if (key == ' ') {
+                automatic = !automatic;
+                last_step = usb_console_millis();
+            } else if (key >= '1' && key <= '4') {
+                automatic = false;
+                console_key(&state, (char)key, LED_COUNT);
+                if (state.red >= RED_LED_COUNT) state.red = RED_LED_COUNT - 1;
+                draw_points(&state);
+                print_status(&state);
+            } else if (key == '?') {
+                char message[100];
+                snprintf(message, sizeof(message), "AUTO=%u POINTS=6 STEPS=9,12,16,21,27,35ms\r\n",
+                         automatic);
+                usb_console_write(message);
             }
-            show();
-            delay_ms(FRAME_DELAY_MS);
-            position = (position + 1u) % LED_COUNT;
-            hue = (hue + 4u) % 1536u;
+        }
+        uint32_t now = usb_console_millis();
+        if (automatic && (uint32_t)(now - last_step) >= 8u) {
+            elapsed += now - last_step;
+            draw_animation(elapsed);
+            last_step = now;
         }
     }
 }
