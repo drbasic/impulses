@@ -5,6 +5,10 @@
 #include "flame_geometry.h"
 #include "zigzag_path.h"
 #include "usb_console.h"
+#include "microphone.h"
+#include "tempo.h"
+#include "spectrum.h"
+#include "audio_gate.h"
 #include <stdio.h>
 
 #define LED_COUNT BLUE_LED_COUNT
@@ -177,23 +181,41 @@ static unsigned fire_wave(uint32_t phase)
     return p < 128u ? p * 2u : (255u - p) * 2u;
 }
 
+/* A smooth pseudo-random field shared by both surfaces of the figure. */
+static unsigned fire_hash(uint32_t x, uint32_t y)
+{
+    uint32_t n = x * 0x8da6b343u ^ y * 0xd8163841u ^ 0xcb1ab31fu;
+    n ^= n >> 16;
+    n *= 0x7feb352du;
+    n ^= n >> 15;
+    n *= 0x846ca68bu;
+    return (n ^ (n >> 16)) & 255u;
+}
+
+static unsigned fire_noise(uint32_t x, uint32_t y)
+{
+    unsigned fx = x & 255u, fy = y & 255u;
+    uint32_t ix = x >> 8, iy = y >> 8;
+    unsigned a = fire_hash(ix, iy) * (256u - fx) + fire_hash(ix + 1u, iy) * fx;
+    unsigned b = fire_hash(ix, iy + 1u) * (256u - fx) + fire_hash(ix + 1u, iy + 1u) * fx;
+    return ((a * (256u - fy) + b * fy) >> 16);
+}
+
 static uint32_t fire_color(unsigned x, unsigned y, uint32_t elapsed)
 {
-    /* Camera-derived coordinates: y grows downward. Keeping all time
-     * dependence in the same positive phase makes every plume rise. */
-    unsigned column = x / 24u;
-    unsigned phase = (y * 2u + elapsed / 9u + column * 43u) & 255u;
-    unsigned tongue = fire_wave(phase);
-    tongue = tongue > 92u ? (tongue - 92u) * 255u / 162u : 0u;
-    tongue = tongue * tongue / 255u;
-    /* A steady low ember bed at the bottom and fading flame at the top. */
-    unsigned fuel = 100u + y * 155u / 255u;
-    unsigned heat = tongue * fuel / 255u;
-    unsigned embers = y > 190u ? (y - 190u) * 55u / 65u : 0u;
+    /* Camera coordinates grow downward: increasing the sampled field's y
+     * moves the pattern up. Two non-repeating scales give changing tongues. */
+    uint32_t rise = elapsed / 16u;
+    unsigned large = fire_noise(x * 9u, y * 8u + rise * 8u);
+    unsigned detail = fire_noise(x * 19u + 517u, y * 15u + rise * 13u + 931u);
+    unsigned heat = (large * 3u + detail) / 4u;
+    heat = heat > 70u ? (heat - 70u) * 255u / 185u : 0u;
+    heat = heat * (130u + y / 2u) / 257u;
+    unsigned embers = y > 200u ? (y - 200u) * 48u / 55u : 0u;
     if (embers > heat) heat = embers;
-    unsigned red = heat * 32u / 255u;
-    unsigned green = heat > 85u ? (heat - 85u) * 14u / 170u : 0u;
-    unsigned blue = heat > 225u ? (heat - 225u) * 2u / 30u : 0u;
+    unsigned red = heat * 36u / 255u;
+    unsigned green = heat > 70u ? (heat - 70u) * 16u / 185u : 0u;
+    unsigned blue = heat > 220u ? (heat - 220u) * 2u / 35u : 0u;
     return (red << 16) | (green << 8) | blue;
 }
 
@@ -251,7 +273,221 @@ static uint32_t excitation_color(uint16_t p, uint32_t elapsed)
     return (red << 16) | (green << 8) | blue;
 }
 
-static void draw_animation(uint32_t elapsed, char mode)
+typedef struct { uint32_t start; unsigned power; uint32_t color; unsigned travel; bool burst; } music_pulse_t;
+static music_pulse_t music_pulses[4];
+static unsigned music_next, music_envelope, music_loud;
+static uint32_t music_spectrum[3];
+static unsigned music_bass, music_mid, music_high, music_flux_average, music_previous_bands[8];
+static unsigned music_kick;
+static uint32_t music_spark_time;
+typedef struct { uint32_t stamp, color; unsigned phase, envelope, bass; } music_frame_t;
+static music_frame_t music_history[16], music_echo;
+static unsigned music_history_next;
+
+static uint32_t music_blend_color(uint32_t old, uint32_t target)
+{
+    unsigned r=(((old>>16)&255u)*3u+((target>>16)&255u))/4u;
+    unsigned g=(((old>>8)&255u)*3u+((target>>8)&255u))/4u;
+    unsigned b=((old&255u)*3u+(target&255u))/4u;
+    return (r<<16)|(g<<8)|b;
+}
+static uint32_t music_last_hit, music_last_clap, music_time, music_phase;
+static uint32_t music_raw_average, music_previous_raw, music_seen_block;
+static unsigned music_speed = 16u;
+static uint32_t music_onsets, music_claps;
+static uint32_t music_mix, music_last_data;
+static tempo_t music_tempo;
+static audio_gate_t music_gate;
+
+static void music_update(uint32_t elapsed, unsigned level)
+{
+    uint32_t dt=elapsed-music_time;
+    music_time=elapsed;
+
+    unsigned bpm=tempo_bpm(&music_tempo,elapsed);
+    bool active=audio_gate_open(&music_gate,elapsed) && elapsed-music_last_data<300u;
+    int32_t target=active ? 65535 : 0;
+    if (dt>100u) dt=100u;
+    int32_t difference=target-(int32_t)music_mix;
+    int32_t change=difference*(int32_t)dt/(active ? 180 : 1800);
+    if (!change && difference) change=difference>0 ? 1 : -1;
+    music_mix=(uint32_t)((int32_t)music_mix+change);
+    unsigned beat_speed=bpm ? bpm*256u/120u : 180u;
+    unsigned target_speed=16u+(beat_speed-16u)*music_mix/65535u;
+    music_speed=target_speed;
+    music_phase += dt*(music_speed+music_kick/5u)*256u/1000u;
+    music_kick=music_kick*15u/16u;
+    music_envelope=(music_envelope*3u+level)/4u;
+    uint32_t block=microphone_blocks();
+    if (block==music_seen_block) return;
+    music_seen_block=block;
+    music_last_data=elapsed;
+    unsigned raw=microphone_raw();
+    unsigned edge=microphone_edge();
+    unsigned low=0,mid=0,high=0,flux=0,high_flux=0,spectral_peak=0;
+    for (unsigned i=0;i<8u;++i) {
+        unsigned value=spectrum_band(i);
+        if(value>spectral_peak) spectral_peak=value;
+        unsigned rise=value>music_previous_bands[i] ? value-music_previous_bands[i] : 0u;
+        flux+=rise;
+        if(i>=5u) high_flux+=rise;
+        music_previous_bands[i]=value;
+        if(i<2u) low+=value;
+        else if(i<5u) mid+=value;
+        else high+=value;
+    }
+    audio_gate_update(&music_gate,elapsed,raw,edge,spectral_peak);
+    music_bass=(music_bass*3u+low/2u)/4u;
+    music_mid=(music_mid*3u+mid/3u)/4u;
+    music_high=(music_high*3u+high/3u)/4u;
+    music_spectrum[0]=music_blend_color(music_spectrum[0],spectrum_color(0));
+    music_spectrum[1]=music_blend_color(music_spectrum[1],spectrum_color(1));
+    music_spectrum[2]=music_blend_color(music_spectrum[2],spectrum_color(2));
+    bool spectral_accent=flux>music_flux_average+55u && flux>80u;
+    if(high_flux>80u && elapsed-music_spark_time>110u) music_spark_time=elapsed;
+    music_flux_average=(music_flux_average*15u+flux)/16u;
+    music_frame_t current={elapsed,music_spectrum[2],(music_phase>>8)&255u,music_envelope,music_bass};
+    music_history[music_history_next]=current;
+    music_history_next=(music_history_next+1u)%16u;
+    music_echo=current;
+    uint32_t best_age=0xffffffffu;
+    for(unsigned i=0;i<16u;++i) {
+        uint32_t age=elapsed-music_history[i].stamp;
+        if(age>=120u && age<best_age) { best_age=age;music_echo=music_history[i]; }
+    }
+    if (!music_raw_average) music_raw_average=raw;
+    /* Immediate loudness path: one microphone block, independent of BPM lock. */
+    unsigned loud_threshold=music_raw_average+music_raw_average/2u+30u;
+    unsigned loud=edge>18u && raw>loud_threshold ? (raw-loud_threshold)*255u/(music_raw_average*2u+64u) : 0u;
+    if (loud>255u) loud=255u;
+    if (loud>music_loud) music_loud=loud;
+    else music_loud=music_loud*15u/16u;
+    bool rising=raw>music_raw_average+music_raw_average/2u+20u &&
+                raw>music_previous_raw+music_previous_raw/5u+4u;
+    bool clap=rising && raw>music_raw_average*2u+20u && edge>raw &&
+              elapsed-music_last_clap>300u;
+    if ((rising || spectral_accent) && edge>18u && raw>10u && elapsed-music_last_hit>220u) {
+        /* Isolated claps flash, but do not reset the estimated music tempo. */
+        if (!clap) tempo_hit(&music_tempo,elapsed);
+        music_pulses[music_next].start=elapsed;
+        music_pulses[music_next].power=level>55u ? level : 55u;
+        music_pulses[music_next].burst=clap;
+        music_pulses[music_next].color=music_spectrum[0];
+        unsigned detected_bpm=tempo_bpm(&music_tempo,elapsed);
+        music_pulses[music_next].travel=detected_bpm ? 90000u/detected_bpm : 850u;
+        music_kick=music_bass;
+        music_next=(music_next+1u)%4u;
+        music_last_hit=elapsed;
+        ++music_onsets;
+        if (clap) { music_last_clap=elapsed; ++music_claps; }
+    }
+    music_raw_average=(music_raw_average*31u+raw)/32u;
+    music_previous_raw=raw;
+}
+
+static uint32_t sound_color(uint16_t p, int x, int y, uint32_t elapsed,
+                            unsigned level, uint32_t pulse_start, unsigned pulse_power)
+{
+    (void)level; (void)pulse_start; (void)pulse_power;
+    unsigned r = 0, g = 0, b = 0;
+    if (!circle_part(p)) {
+        uint16_t path = zigzag_progress[p];
+        if (path == ZIGZAG_NONE) return 0;
+        for (unsigned i = 0; i < 4u; ++i) {
+            uint32_t age = elapsed - music_pulses[i].start;
+            if (!music_pulses[i].power || age > 1500u) continue;
+            unsigned travel=music_pulses[i].travel;
+            if (travel>1600u) travel=1600u;
+            int position=(int)path;
+            if (music_pulses[i].burst) {
+                position=position>512 ? (position-512)*2 : (512-position)*2;
+                travel=650u;
+            }
+            int distance = (int)(age * 1024u / travel) - position;
+            if (distance < -45 || distance > 220) continue;
+            unsigned glow = distance < 0 ? (unsigned)(distance+45)*255u/45u
+                                         : (unsigned)(220-distance)*255u/220u;
+            glow = glow * glow / 255u;
+            glow = glow * music_pulses[i].power / 255u;
+            uint32_t color=music_pulses[i].color;
+            r+=glow*((color>>16)&255u)/255u;
+            g+=glow*((color>>8)&255u)/255u;
+            b+=glow*(color&255u)/255u;
+        }
+    } else {
+        bool inner=inner_circle(p);
+        unsigned phase_head=inner ? music_echo.phase : ((music_phase>>8)&255u);
+        unsigned envelope=inner ? music_echo.envelope : music_envelope;
+        unsigned bass=inner ? music_echo.bass : music_bass;
+        unsigned angle=vortex_angle(x,y);
+        unsigned phase=(angle-phase_head)&255u;
+        unsigned width=38u+bass*25u/255u;
+        for(unsigned i=0;i<2u;++i) {
+            unsigned tail=(phase+i*128u)&255u;
+            if(tail>=width) continue;
+            unsigned glow=(width-tail)*255u/width;
+            glow=glow*glow/255u;
+            glow=glow*(80u+envelope*175u/255u)/255u;
+            uint32_t color=inner ? music_echo.color : music_spectrum[i ? 2 : 1];
+            r+=glow*((color>>16)&255u)/255u;
+            g+=glow*((color>>8)&255u)/255u;
+            b+=glow*(color&255u)/255u;
+        }
+        uint32_t spark_age=elapsed-music_spark_time;
+        if(music_spark_time && spark_age<150u) {
+            unsigned region=angle/8u;
+            unsigned hash=region*1103515245u+(music_spark_time/110u)*12345u;
+            if((hash>>24)%9u==0u) {
+                unsigned sparkle=(150u-spark_age)*music_high/150u;
+                g+=sparkle*12u/255u;b+=sparkle*20u/255u;
+            }
+        }
+        uint32_t clap_age=elapsed-music_last_clap;
+        if (music_last_clap && clap_age<240u) {
+            unsigned flash=(240u-clap_age)*14u/240u;
+            r+=flash; g+=flash*3u/4u; b+=flash/2u;
+        }
+    }
+    if (r>36u) r=36u;
+    if (g>36u) g=36u;
+    if (b>36u) b=36u;
+    /* Quiet scene: a sparse, faint moving patch on an unlit background. The phase
+     * follows physical arc angle or the shared longitudinal zigzag path. */
+    unsigned idle_phase;
+    if (circle_part(p)) idle_phase=(vortex_angle(x,y)-elapsed/80u)&255u;
+    else {
+        unsigned path=zigzag_progress[p];
+        idle_phase=((path==ZIGZAG_NONE ? 0u : path*255u/1024u)-elapsed/80u)&255u;
+    }
+    unsigned idle_distance=idle_phase<128u ? idle_phase : 256u-idle_phase;
+    unsigned wave=idle_distance<22u ? (22u-idle_distance)*255u/22u : 0u;
+    wave=wave*wave/255u;
+    unsigned idle_blue=wave*5u/255u;
+    unsigned idle_green=wave*2u/255u;
+    unsigned mix=music_mix>>8;
+    /* An unmistakable isolated clap may still light up the circle briefly. */
+    uint32_t clap_age=elapsed-music_last_clap;
+    if (circle_part(p) && music_last_clap && clap_age<240u) {
+        unsigned clap_mix=(240u-clap_age)*255u/240u;
+        if (clap_mix>mix) mix=clap_mix;
+    }
+    r=r*mix/255u;
+    g=(g*mix+idle_green*(255u-mix))/255u;
+    b=(b*mix+idle_blue*(255u-mix))/255u;
+    if (circle_part(p)) {
+        uint32_t color=music_spectrum[0];
+        r+=music_loud*((color>>16)&255u)/765u;
+        g+=music_loud*((color>>8)&255u)/765u;
+        b+=music_loud*(color&255u)/765u;
+        if (r>36u) r=36u;
+        if (g>36u) g=36u;
+        if (b>36u) b=36u;
+    }
+    return (r<<16)|(g<<8)|b;
+}
+
+static void draw_animation(uint32_t elapsed, char mode, unsigned sound_level,
+                           uint32_t pulse_start, unsigned pulse_power)
 {
     for (uint32_t led = 0; led < LED_COUNT; ++led) {
         encode(0, led, 0, 0, 0);
@@ -262,14 +498,16 @@ static void draw_animation(uint32_t elapsed, char mode)
         int y = (int)flame_xy[p][1] - 128;
         unsigned radius = integer_sqrt((unsigned)(x*x + y*y));
         unsigned glow;
-        if (mode == 'e') {
+        if (mode == 'm') {
+            encode_route(p, sound_color(p, x, y, elapsed, sound_level, pulse_start, pulse_power));
+        } else if (mode == 'e') {
             encode_route(p, excitation_color(p, elapsed));
         } else if (mode == 's') {
             encode_route(p, linked_color(p, x, y, elapsed));
         } else if (mode == 'f') {
             encode_route(p, fire_color(flame_xy[p][0], flame_xy[p][1], elapsed));
         } else if (mode == 'w') {
-            uint8_t phase = (uint8_t)(vortex_angle(x, y) - elapsed / 9u - radius / 3u);
+            uint8_t phase = (uint8_t)(vortex_angle(x, y) - ((elapsed % 1000u) * 256u / 1000u) - radius / 3u);
             unsigned distance = phase & 127u;
             if (distance > 64u) distance = 128u - distance;
             glow = distance < 24u ? (24u - distance) * 255u / 24u : 0u;
@@ -282,45 +520,116 @@ static void draw_animation(uint32_t elapsed, char mode)
     show();
 }
 
+static void print_status(char pattern, bool running, uint32_t fps_x10, uint32_t elapsed)
+{
+    char message[256];
+    unsigned bpm=tempo_bpm(&music_tempo,elapsed), pulses=0;
+    for (unsigned i=0;i<4u;++i)
+        if (music_pulses[i].power && elapsed-music_pulses[i].start<1500u) ++pulses;
+    unsigned rpm_x10=music_speed*600u/256u;
+    snprintf(message,sizeof(message),
+             "MODE=%c %s FPS=%lu.%lu BPM=%u LOCK=%u CONF=%u%% PERIOD=%lums "
+             "LEVEL=%lu RAW=%lu EDGE=%lu AVG=%lu LOUD=%u ACTIVE=%lu%% SIGNAL=%u RPM=%u.%u PULSES=%u HITS=%lu CLAPS=%lu\r\n",
+             pattern,running ? "RUN" : "PAUSE",(unsigned long)(fps_x10/10u),(unsigned long)(fps_x10%10u),
+             bpm,bpm!=0,bpm ? music_tempo.confidence : 0,(unsigned long)(bpm ? music_tempo.period : 0),
+             (unsigned long)microphone_level(),(unsigned long)microphone_raw(),
+             (unsigned long)microphone_edge(),(unsigned long)music_raw_average,music_loud,
+             (unsigned long)(music_mix*100u/65535u),audio_gate_open(&music_gate,elapsed),rpm_x10/10u,rpm_x10%10u,pulses,
+             (unsigned long)music_onsets,(unsigned long)music_claps);
+    usb_console_write(message);
+}
+static void print_spectrum(void)
+{
+    char message[144];
+    snprintf(message,sizeof(message),"SPECTRUM [63-126,126-252,252-504,504-1008,1-2k,2-4k,4-6k,6-8k] %u,%u,%u,%u,%u,%u,%u,%u DOM=%u\r\n",
+             spectrum_band(0),spectrum_band(1),spectrum_band(2),spectrum_band(3),
+             spectrum_band(4),spectrum_band(5),spectrum_band(6),spectrum_band(7),spectrum_dominant()+1u);
+    usb_console_write(message);
+}
+
 int main(void)
 {
     init();
     delay_ms(1);
     uint32_t elapsed = 0;
-    char pattern = 'f';
-    bool running = true, was_connected = false;
-    draw_animation(elapsed, pattern);
+    char pattern = 'm';
+    uint32_t pulse_start = 0;
+    unsigned pulse_power = 0, previous_level = 0;
+    bool running = true, was_connected = false, telemetry = true;
+    microphone_init();
+    draw_animation(elapsed, pattern, 0, pulse_start, pulse_power);
     usb_console_init();
     uint32_t last_step = usb_console_millis();
+    uint32_t fps_start = last_step, frame_count = 0, fps_x10 = 0, last_report = last_step;
+    bool report_spectrum = false;
     for (;;) {
         usb_console_task();
+        microphone_update();
         bool connected = usb_console_connected();
         if (connected && !was_connected)
-            usb_console_write("e excitation; s circle and zigzag; f fire; w vortex; space pause; ? status\r\n");
+            usb_console_write("m music; e excitation; s circle and zigzag; f fire; w vortex; space pause; ? status; t telemetry on/off (500ms)\r\n");
         was_connected = connected;
         int key;
         while ((key = usb_console_read()) >= 0) {
-            if (key == 'e' || key == 's' || key == 'f' || key == 'w') {
+            if (key == 'm' || key == 'e' || key == 's' || key == 'f' || key == 'w') {
                 pattern = (char)key;
                 elapsed = 0;
+                for (unsigned i=0; i<4u; ++i) music_pulses[i].power = 0;
+                music_last_hit = music_last_clap = music_time = music_phase = 0;
+                music_raw_average = music_previous_raw = music_envelope = music_loud = 0;
+                music_mix = music_last_data = 0;
+                music_bass=music_mid=music_high=music_flux_average=music_kick=0;
+                music_spark_time=music_history_next=0;
+                for(unsigned i=0;i<8u;++i) music_previous_bands[i]=0;
+                for(unsigned i=0;i<16u;++i) music_history[i]=(music_frame_t){0};
+                music_tempo = (tempo_t){0};
+                music_gate = (audio_gate_t){0};
+                music_onsets = music_claps = 0;
                 running = true;
-                draw_animation(elapsed, pattern);
+                draw_animation(elapsed, pattern, microphone_level(), pulse_start, pulse_power);
                 last_step = usb_console_millis();
             } else if (key == ' ') {
                 running = !running;
                 last_step = usb_console_millis();
+            } else if (key == 't') {
+                telemetry = !telemetry;
+                usb_console_write(telemetry ? "TELEMETRY ON\r\n" : "TELEMETRY OFF\r\n");
             } else if (key != '?') {
                 continue;
             }
-            char message[40];
-            snprintf(message, sizeof(message), "PATTERN=%c RUNNING=%u\r\n", pattern, running);
-            usb_console_write(message);
+            print_status(pattern,running,fps_x10,elapsed);
         }
         uint32_t now = usb_console_millis();
-        if (running && (uint32_t)(now - last_step) >= 35u) {
+        if (running) {
             elapsed += now - last_step;
-            draw_animation(elapsed, pattern);
             last_step = now;
+            unsigned current_level = microphone_level();
+            if (pattern == 'm') music_update(elapsed, current_level);
+            if (pattern == 'm' && current_level > 28u &&
+                current_level > previous_level + 8u && (uint32_t)(elapsed - pulse_start) > 160u) {
+                pulse_start = elapsed;
+                pulse_power = current_level;
+            }
+            previous_level = current_level;
+            draw_animation(elapsed, pattern, microphone_level(), pulse_start, pulse_power);
+            ++frame_count;
+            uint32_t end = usb_console_millis();
+            uint32_t duration = end - fps_start;
+            if (duration >= 1000u) {
+                fps_x10 = frame_count * 10000u / duration;
+                frame_count = 0;
+                fps_start = end;
+            }
+        } else {
+            fps_start = now;
+            frame_count = 0;
+            fps_x10 = 0;
+        }
+        if (connected && telemetry && usb_console_millis()-last_report>=500u) {
+            if (report_spectrum) print_spectrum();
+            else print_status(pattern,running,fps_x10,elapsed);
+            report_spectrum=!report_spectrum;
+            last_report=usb_console_millis();
         }
     }
 }

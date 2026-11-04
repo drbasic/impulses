@@ -1,0 +1,191 @@
+{
+  "duration_seconds": 15,
+  "samples": 16,
+  "units": "relative firmware amplitude, not calibrated sound pressure dB",
+  "statistics": {
+    "RAW": {
+      "min": 94,
+      "median": 154.0,
+      "mean": 161.5,
+      "p95": 286,
+      "max": 286
+    },
+    "LEVEL": {
+      "min": 55,
+      "median": 89.0,
+      "mean": 85,
+      "p95": 115,
+      "max": 115
+    },
+    "EDGE": {
+      "min": 35,
+      "median": 68,
+      "mean": 89.7,
+      "p95": 263,
+      "max": 263
+    },
+    "LOUD": {
+      "min": 0,
+      "median": 0,
+      "mean": 15.5,
+      "p95": 99,
+      "max": 99
+    },
+    "BPM": {
+      "min": 0,
+      "median": 0.0,
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+    },
+    "ACTIVE": {
+      "min": 0,
+      "median": 0,
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+    }
+  },
+  "readings": [
+    {
+      "BPM": 0,
+      "LEVEL": 75,
+      "RAW": 107,
+      "EDGE": 47,
+      "AVG": 138,
+      "LOUD": 0,
+      "ACTIVE": 0
+    },
+    {
+      "BPM": 0,
+      "LEVEL": 75,
+      "RAW": 189
+    },
+    {
+      "BPM": 0,
+      "LEVEL": 89,
+      "RAW": 286,
+      "EDGE": 263,
+      "AVG": 150,
+      "LOUD": 0,
+      "ACTIVE": 0
+    },
+    {
+      "BPM": 0,
+      "LEVEL": 99,
+      "RAW": 150,
+      "EDGE": 106,
+      "AVG": 166,
+      "LOUD": 0,
+      "ACTIVE": 0
+    },
+    {
+      "BPM": 0,
+      "LEVEL": 101,
+      "RAW": 209,
+      "EDGE": 136,
+      "AVG": 158,
+      "LOUD": 45,
+      "ACTIVE": 0
+    },
+    {
+      "BPM": 0,
+      "LEVEL": 77,
+      "RAW": 177,
+      "EDGE": 64,
+      "AVG": 150,
+      "LOUD": 0,
+      "ACTIVE": 0
+    },
+    {
+      "BPM": 0,
+      "LEVEL": 93,
+      "RAW": 185,
+      "EDGE": 136,
+      "AVG": 157,
+      "LOUD": 0,
+      "ACTIVE": 0
+    },
+    {
+      "BPM": 0,
+      "LEVEL": 115,
+      "RAW": 197,
+      "EDGE": 122,
+      "AVG": 157,
+      "LOUD": 0,
+      "ACTIVE": 0
+    },
+    {
+      "BPM": 0,
+      "LEVEL": 90,
+      "RAW": 128,
+      "EDGE": 68,
+      "AVG": 144,
+      "LOUD": 0,
+      "ACTIVE": 0
+    },
+    {
+      "BPM": 0,
+      "LEVEL": 90,
+      "RAW": 94,
+      "EDGE": 47,
+      "AVG": 130,
+      "LOUD": 0,
+      "ACTIVE": 0
+    },
+    {
+      "BPM": 0,
+      "LEVEL": 93,
+      "RAW": 157,
+      "EDGE": 35,
+      "AVG": 121,
+      "LOUD": 0,
+      "ACTIVE": 0
+    },
+    {
+      "BPM": 0,
+      "LEVEL": 84,
+      "RAW": 114,
+      "EDGE": 65,
+      "AVG": 138,
+      "LOUD": 73,
+      "ACTIVE": 0
+    },
+    {
+      "BPM": 0,
+      "LEVEL": 55,
+      "RAW": 147,
+      "EDGE": 42,
+      "AVG": 121,
+      "LOUD": 0,
+      "ACTIVE": 0
+    },
+    {
+      "BPM": 0,
+      "LEVEL": 72,
+      "RAW": 97,
+      "EDGE": 57,
+      "AVG": 125,
+      "LOUD": 6,
+      "ACTIVE": 0
+    },
+    {
+      "BPM": 0,
+      "LEVEL": 89,
+      "RAW": 196,
+      "EDGE": 86,
+      "AVG": 132,
+      "LOUD": 10,
+      "ACTIVE": 0
+    },
+    {
+      "BPM": 0,
+      "LEVEL": 63,
+      "RAW": 151,
+      "EDGE": 71,
+      "AVG": 152,
+      "LOUD": 99,
+      "ACTIVE": 0
+    }
+  ]
+}
