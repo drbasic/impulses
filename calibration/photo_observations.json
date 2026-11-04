@@ -1,0 +1,263 @@
+{
+  "status": "frame assignments inferred visually from known color patterns; LED center coordinates not yet measured",
+  "source_directory": "/home/drbasic/Downloads",
+  "frames": [
+    {
+      "frame": 1,
+      "file": "5429470697106382318.jpg",
+      "pairs": [
+        {
+          "color": "blue",
+          "first": 312,
+          "second": 314
+        },
+        {
+          "color": "cyan",
+          "first": 238,
+          "second": 122
+        },
+        {
+          "color": "green",
+          "first": 325,
+          "second": 29
+        },
+        {
+          "color": "magenta",
+          "first": 111,
+          "second": 253
+        },
+        {
+          "color": "red",
+          "first": 412,
+          "second": 361
+        },
+        {
+          "color": "yellow",
+          "first": 285,
+          "second": 293
+        }
+      ]
+    },
+    {
+      "frame": 2,
+      "file": "5429470697106382317.jpg",
+      "pairs": [
+        {
+          "color": "blue",
+          "first": 307,
+          "second": 47
+        },
+        {
+          "color": "cyan",
+          "first": 240,
+          "second": 124
+        },
+        {
+          "color": "green",
+          "first": 323,
+          "second": 31
+        },
+        {
+          "color": "magenta",
+          "first": 244,
+          "second": 251
+        },
+        {
+          "color": "red",
+          "first": 387,
+          "second": 385
+        },
+        {
+          "color": "yellow",
+          "first": 288,
+          "second": 290
+        }
+      ]
+    },
+    {
+      "frame": 3,
+      "file": "5429470697106382316.jpg",
+      "pairs": [
+        {
+          "color": "blue",
+          "first": 305,
+          "second": 49
+        },
+        {
+          "color": "cyan",
+          "first": 232,
+          "second": 127
+        },
+        {
+          "color": "green",
+          "first": 38,
+          "second": 36
+        },
+        {
+          "color": "magenta",
+          "first": 247,
+          "second": 248
+        },
+        {
+          "color": "red",
+          "first": 339,
+          "second": 22
+        },
+        {
+          "color": "yellow",
+          "first": 285,
+          "second": 71
+        }
+      ]
+    },
+    {
+      "frame": 4,
+      "file": "5429470697106382319.jpg",
+      "pairs": [
+        {
+          "color": "blue",
+          "first": 55,
+          "second": 54
+        },
+        {
+          "color": "cyan",
+          "first": 234,
+          "second": 125
+        },
+        {
+          "color": "green",
+          "first": 42,
+          "second": 32
+        },
+        {
+          "color": "magenta",
+          "first": 242,
+          "second": 112
+        },
+        {
+          "color": "red",
+          "first": 337,
+          "second": 26
+        },
+        {
+          "color": "yellow",
+          "first": 265,
+          "second": 90
+        }
+      ]
+    },
+    {
+      "frame": 5,
+      "file": "5429470697106382314.jpg",
+      "pairs": [
+        {
+          "color": "blue",
+          "first": 59,
+          "second": 50
+        },
+        {
+          "color": "cyan",
+          "first": 228,
+          "second": 129
+        },
+        {
+          "color": "green",
+          "first": 43,
+          "second": 322
+        },
+        {
+          "color": "magenta",
+          "first": 239,
+          "second": 115
+        },
+        {
+          "color": "red",
+          "first": 338,
+          "second": 25
+        },
+        {
+          "color": "yellow",
+          "first": 98,
+          "second": 91
+        }
+      ]
+    },
+    {
+      "frame": 6,
+      "file": "5429470697106382320.jpg",
+      "pairs": [
+        {
+          "color": "blue",
+          "first": 60,
+          "second": 304
+        },
+        {
+          "color": "cyan",
+          "first": 200,
+          "second": 156
+        },
+        {
+          "color": "green",
+          "first": 46,
+          "second": 319
+        },
+        {
+          "color": "magenta",
+          "first": 122,
+          "second": 116
+        },
+        {
+          "color": "red",
+          "first": 336,
+          "second": 28
+        },
+        {
+          "color": "yellow",
+          "first": 95,
+          "second": 94
+        }
+      ]
+    },
+    {
+      "frame": 7,
+      "file": "5429470697106382315.jpg",
+      "pairs": [
+        {
+          "color": "blue",
+          "first": 70,
+          "second": 294
+        },
+        {
+          "color": "cyan",
+          "first": 178,
+          "second": 176
+        },
+        {
+          "color": "green",
+          "first": 308,
+          "second": 318
+        },
+        {
+          "color": "magenta",
+          "first": 120,
+          "second": 118
+        },
+        {
+          "color": "red",
+          "first": 332,
+          "second": 330
+        },
+        {
+          "color": "yellow",
+          "first": 100,
+          "second": 264
+        }
+      ]
+    }
+  ],
+  "observations": [
+    "Seven photographs contain the seven stationary six-color pair patterns.",
+    "Visible light includes directly emitting pixels and broad reflections; glow centers must not be treated as LED centers.",
+    "Opposite walls can be on one electrical strip. Pair observations include corners and ends and must not be interpolated across arbitrary consecutive samples."
+  ]
+}

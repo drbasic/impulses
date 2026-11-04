@@ -1,0 +1,217 @@
+{
+  "index_base": 0,
+  "numbering": "global_contour_0_412",
+  "description": "Confirmed opposite pixels using global contour indices only. Legacy ambiguous measurements are archived separately and must not be applied.",
+  "pairs": [
+    {
+      "first": 412,
+      "second": 361,
+      "source": "user alignment of two white points; global indices"
+    },
+    {
+      "first": 387,
+      "second": 385,
+      "source": "user alignment of two white points; global indices"
+    },
+    {
+      "first": 339,
+      "second": 22,
+      "source": "user alignment of two white points; global indices"
+    },
+    {
+      "first": 337,
+      "second": 26,
+      "source": "user alignment of two white points; global indices"
+    },
+    {
+      "first": 338,
+      "second": 25,
+      "source": "user alignment of two white points; global indices"
+    },
+    {
+      "first": 336,
+      "second": 28,
+      "source": "user alignment of two white points; global indices"
+    },
+    {
+      "first": 332,
+      "second": 330,
+      "source": "user alignment of two white points; global indices"
+    },
+    {
+      "first": 325,
+      "second": 29,
+      "source": "user confirmed alignment of two white points; global indices"
+    },
+    {
+      "first": 323,
+      "second": 31,
+      "source": "user alignment of two white points; global indices"
+    },
+    {
+      "first": 38,
+      "second": 36,
+      "source": "user alignment of two white points; global indices"
+    },
+    {
+      "first": 42,
+      "second": 32,
+      "source": "user alignment of two white points; global indices"
+    },
+    {
+      "first": 43,
+      "second": 322,
+      "source": "user alignment of two white points; global indices"
+    },
+    {
+      "first": 46,
+      "second": 319,
+      "source": "user alignment of two white points; global indices"
+    },
+    {
+      "first": 308,
+      "second": 318,
+      "source": "user alignment of two white points; global indices"
+    },
+    {
+      "first": 312,
+      "second": 314,
+      "source": "user alignment of two white points; global indices"
+    },
+    {
+      "first": 307,
+      "second": 47,
+      "source": "user alignment of two white points; global indices"
+    },
+    {
+      "first": 305,
+      "second": 49,
+      "source": "user alignment of two white points; global indices"
+    },
+    {
+      "first": 55,
+      "second": 54,
+      "source": "user alignment of two white points; global indices"
+    },
+    {
+      "first": 59,
+      "second": 50,
+      "source": "user alignment of two white points; global indices"
+    },
+    {
+      "first": 60,
+      "second": 304,
+      "source": "user alignment of two white points; global indices"
+    },
+    {
+      "first": 70,
+      "second": 294,
+      "source": "user alignment of two white points; global indices"
+    },
+    {
+      "first": 285,
+      "second": 293,
+      "source": "user alignment of two white points; global indices"
+    },
+    {
+      "first": 288,
+      "second": 290,
+      "source": "user alignment of two white points; global indices"
+    },
+    {
+      "first": 285,
+      "second": 71,
+      "source": "user alignment of two white points; global indices"
+    },
+    {
+      "first": 265,
+      "second": 90,
+      "source": "user alignment of two white points; global indices"
+    },
+    {
+      "first": 98,
+      "second": 91,
+      "source": "user alignment of two white points; global indices"
+    },
+    {
+      "first": 95,
+      "second": 94,
+      "source": "user alignment of two white points; global indices"
+    },
+    {
+      "first": 100,
+      "second": 264,
+      "source": "user alignment of two white points; global indices"
+    },
+    {
+      "first": 111,
+      "second": 253,
+      "source": "user alignment of two white points; global indices"
+    },
+    {
+      "first": 244,
+      "second": 251,
+      "source": "user alignment of two white points; global indices"
+    },
+    {
+      "first": 247,
+      "second": 248,
+      "source": "user alignment of two white points; global indices"
+    },
+    {
+      "first": 242,
+      "second": 112,
+      "source": "user alignment of two white points; global indices"
+    },
+    {
+      "first": 239,
+      "second": 115,
+      "source": "user alignment of two white points; global indices"
+    },
+    {
+      "first": 122,
+      "second": 116,
+      "source": "user alignment of two white points; global indices"
+    },
+    {
+      "first": 120,
+      "second": 118,
+      "source": "user alignment of two white points; global indices"
+    },
+    {
+      "first": 238,
+      "second": 122,
+      "source": "user alignment of two white points; global indices"
+    },
+    {
+      "first": 240,
+      "second": 124,
+      "source": "user alignment of two white points; global indices"
+    },
+    {
+      "first": 232,
+      "second": 127,
+      "source": "user alignment of two white points; global indices"
+    },
+    {
+      "first": 234,
+      "second": 125,
+      "source": "user alignment of two white points; global indices"
+    },
+    {
+      "first": 228,
+      "second": 129,
+      "source": "user alignment of two white points; global indices"
+    },
+    {
+      "first": 200,
+      "second": 156,
+      "source": "user alignment of two white points; global indices"
+    },
+    {
+      "first": 178,
+      "second": 176,
+      "source": "user alignment of two white points; global indices"
+    }
+  ]
+}

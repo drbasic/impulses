@@ -1,0 +1,7462 @@
+{
+  "numbering": "global_contour_0_412",
+  "image_size": [
+    1280,
+    720
+  ],
+  "rotation_to_upright_degrees": 180,
+  "method": "background subtraction, bright component centroid",
+  "limitations": "Tentative projected positions: saturation and reflections can displace centroid; no perspective or wall-depth correction.",
+  "points": [
+    {
+      "index": 0,
+      "camera_xy": [
+        648.5,
+        112.2
+      ],
+      "upright_xy": [
+        630.5,
+        606.8
+      ],
+      "peak": 194,
+      "core_size": [
+        4,
+        3
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 1,
+      "camera_xy": [
+        634.9,
+        113.2
+      ],
+      "upright_xy": [
+        644.1,
+        605.8
+      ],
+      "peak": 160,
+      "core_size": [
+        5,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 2,
+      "camera_xy": [
+        622.3,
+        115.2
+      ],
+      "upright_xy": [
+        656.7,
+        603.8
+      ],
+      "peak": 154,
+      "core_size": [
+        5,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 3,
+      "camera_xy": [
+        609.8,
+        118.6
+      ],
+      "upright_xy": [
+        669.2,
+        600.4
+      ],
+      "peak": 146,
+      "core_size": [
+        4,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 4,
+      "camera_xy": [
+        597.0,
+        122.5
+      ],
+      "upright_xy": [
+        682.0,
+        596.5
+      ],
+      "peak": 136,
+      "core_size": [
+        4,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 5,
+      "camera_xy": [
+        584.7,
+        126.9
+      ],
+      "upright_xy": [
+        694.3,
+        592.1
+      ],
+      "peak": 125,
+      "core_size": [
+        4,
+        3
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 6,
+      "camera_xy": [
+        572.6,
+        132.6
+      ],
+      "upright_xy": [
+        706.4,
+        586.4
+      ],
+      "peak": 157,
+      "core_size": [
+        5,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 7,
+      "camera_xy": [
+        561.5,
+        138.7
+      ],
+      "upright_xy": [
+        717.5,
+        580.3
+      ],
+      "peak": 152,
+      "core_size": [
+        4,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 8,
+      "camera_xy": [
+        550.4,
+        145.6
+      ],
+      "upright_xy": [
+        728.6,
+        573.4
+      ],
+      "peak": 173,
+      "core_size": [
+        4,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 9,
+      "camera_xy": [
+        539.6,
+        152.2
+      ],
+      "upright_xy": [
+        739.4,
+        566.8
+      ],
+      "peak": 162,
+      "core_size": [
+        4,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 10,
+      "camera_xy": [
+        529.0,
+        159.4
+      ],
+      "upright_xy": [
+        750.0,
+        559.6
+      ],
+      "peak": 175,
+      "core_size": [
+        5,
+        3
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 11,
+      "camera_xy": [
+        518.1,
+        167.1
+      ],
+      "upright_xy": [
+        760.9,
+        551.9
+      ],
+      "peak": 165,
+      "core_size": [
+        3,
+        3
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 12,
+      "camera_xy": [
+        508.9,
+        177.1
+      ],
+      "upright_xy": [
+        770.1,
+        541.9
+      ],
+      "peak": 171,
+      "core_size": [
+        4,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 13,
+      "camera_xy": [
+        500.3,
+        186.3
+      ],
+      "upright_xy": [
+        778.7,
+        532.7
+      ],
+      "peak": 192,
+      "core_size": [
+        5,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 14,
+      "camera_xy": [
+        492.2,
+        195.8
+      ],
+      "upright_xy": [
+        786.8,
+        523.2
+      ],
+      "peak": 219,
+      "core_size": [
+        4,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 15,
+      "camera_xy": [
+        484.2,
+        206.2
+      ],
+      "upright_xy": [
+        794.8,
+        512.8
+      ],
+      "peak": 238,
+      "core_size": [
+        5,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 16,
+      "camera_xy": [
+        476.9,
+        217.0
+      ],
+      "upright_xy": [
+        802.1,
+        502.0
+      ],
+      "peak": 248,
+      "core_size": [
+        5,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 17,
+      "camera_xy": [
+        470.0,
+        227.9
+      ],
+      "upright_xy": [
+        809.0,
+        491.1
+      ],
+      "peak": 245,
+      "core_size": [
+        5,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 18,
+      "camera_xy": [
+        463.6,
+        239.4
+      ],
+      "upright_xy": [
+        815.4,
+        479.6
+      ],
+      "peak": 252,
+      "core_size": [
+        4,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 19,
+      "camera_xy": [
+        458.3,
+        251.3
+      ],
+      "upright_xy": [
+        820.7,
+        467.7
+      ],
+      "peak": 250,
+      "core_size": [
+        4,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 20,
+      "camera_xy": [
+        453.4,
+        263.4
+      ],
+      "upright_xy": [
+        825.6,
+        455.6
+      ],
+      "peak": 251,
+      "core_size": [
+        4,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 21,
+      "camera_xy": [
+        449.4,
+        275.4
+      ],
+      "upright_xy": [
+        829.6,
+        443.6
+      ],
+      "peak": 251,
+      "core_size": [
+        4,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 22,
+      "camera_xy": [
+        445.5,
+        287.3
+      ],
+      "upright_xy": [
+        833.5,
+        431.7
+      ],
+      "peak": 226,
+      "core_size": [
+        4,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 23,
+      "camera_xy": [
+        442.6,
+        300.9
+      ],
+      "upright_xy": [
+        836.4,
+        418.1
+      ],
+      "peak": 227,
+      "core_size": [
+        4,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 24,
+      "camera_xy": [
+        463.0,
+        308.4
+      ],
+      "upright_xy": [
+        816.0,
+        410.6
+      ],
+      "peak": 251,
+      "core_size": [
+        9,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 25,
+      "camera_xy": [
+        475.9,
+        306.6
+      ],
+      "upright_xy": [
+        803.1,
+        412.4
+      ],
+      "peak": 252,
+      "core_size": [
+        9,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 26,
+      "camera_xy": [
+        489.3,
+        305.2
+      ],
+      "upright_xy": [
+        789.7,
+        413.8
+      ],
+      "peak": 252,
+      "core_size": [
+        9,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 27,
+      "camera_xy": [
+        503.1,
+        303.1
+      ],
+      "upright_xy": [
+        775.9,
+        415.9
+      ],
+      "peak": 252,
+      "core_size": [
+        9,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 28,
+      "camera_xy": [
+        514.3,
+        291.4
+      ],
+      "upright_xy": [
+        764.7,
+        427.6
+      ],
+      "peak": 252,
+      "core_size": [
+        4,
+        8
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 29,
+      "camera_xy": [
+        512.8,
+        299.1
+      ],
+      "upright_xy": [
+        766.2,
+        419.9
+      ],
+      "peak": 252,
+      "core_size": [
+        8,
+        8
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 30,
+      "camera_xy": [
+        515.9,
+        312.5
+      ],
+      "upright_xy": [
+        763.1,
+        406.5
+      ],
+      "peak": 247,
+      "core_size": [
+        3,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 31,
+      "camera_xy": [
+        516.9,
+        325.3
+      ],
+      "upright_xy": [
+        762.1,
+        393.7
+      ],
+      "peak": 251,
+      "core_size": [
+        3,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 32,
+      "camera_xy": [
+        517.4,
+        336.7
+      ],
+      "upright_xy": [
+        761.6,
+        382.3
+      ],
+      "peak": 221,
+      "core_size": [
+        2,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 33,
+      "camera_xy": [
+        519.2,
+        350.4
+      ],
+      "upright_xy": [
+        759.8,
+        368.6
+      ],
+      "peak": 250,
+      "core_size": [
+        3,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 34,
+      "camera_xy": [
+        520.4,
+        363.1
+      ],
+      "upright_xy": [
+        758.6,
+        355.9
+      ],
+      "peak": 251,
+      "core_size": [
+        4,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 35,
+      "camera_xy": [
+        521.6,
+        376.0
+      ],
+      "upright_xy": [
+        757.4,
+        343.0
+      ],
+      "peak": 251,
+      "core_size": [
+        4,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 36,
+      "camera_xy": [
+        522.8,
+        389.1
+      ],
+      "upright_xy": [
+        756.2,
+        329.9
+      ],
+      "peak": 251,
+      "core_size": [
+        4,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 37,
+      "camera_xy": [
+        523.5,
+        401.0
+      ],
+      "upright_xy": [
+        755.5,
+        318.0
+      ],
+      "peak": 252,
+      "core_size": [
+        2,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 38,
+      "camera_xy": [
+        535.5,
+        393.5
+      ],
+      "upright_xy": [
+        743.5,
+        325.5
+      ],
+      "peak": 251,
+      "core_size": [
+        4,
+        8
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 39,
+      "camera_xy": [
+        539.8,
+        381.3
+      ],
+      "upright_xy": [
+        739.2,
+        337.7
+      ],
+      "peak": 252,
+      "core_size": [
+        5,
+        8
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 40,
+      "camera_xy": [
+        544.4,
+        368.6
+      ],
+      "upright_xy": [
+        734.6,
+        350.4
+      ],
+      "peak": 252,
+      "core_size": [
+        4,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 41,
+      "camera_xy": [
+        548.9,
+        356.1
+      ],
+      "upright_xy": [
+        730.1,
+        362.9
+      ],
+      "peak": 252,
+      "core_size": [
+        5,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 42,
+      "camera_xy": [
+        553.3,
+        343.7
+      ],
+      "upright_xy": [
+        725.7,
+        375.3
+      ],
+      "peak": 252,
+      "core_size": [
+        4,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 43,
+      "camera_xy": [
+        557.6,
+        331.9
+      ],
+      "upright_xy": [
+        721.4,
+        387.1
+      ],
+      "peak": 252,
+      "core_size": [
+        4,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 44,
+      "camera_xy": [
+        562.6,
+        319.4
+      ],
+      "upright_xy": [
+        716.4,
+        399.6
+      ],
+      "peak": 251,
+      "core_size": [
+        4,
+        8
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 45,
+      "camera_xy": [
+        566.9,
+        307.0
+      ],
+      "upright_xy": [
+        712.1,
+        412.0
+      ],
+      "peak": 252,
+      "core_size": [
+        5,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 46,
+      "camera_xy": [
+        571.0,
+        295.0
+      ],
+      "upright_xy": [
+        708.0,
+        424.0
+      ],
+      "peak": 252,
+      "core_size": [
+        5,
+        9
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 47,
+      "camera_xy": [
+        570.4,
+        296.9
+      ],
+      "upright_xy": [
+        708.6,
+        422.1
+      ],
+      "peak": 252,
+      "core_size": [
+        4,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 48,
+      "camera_xy": [
+        566.0,
+        308.5
+      ],
+      "upright_xy": [
+        713.0,
+        410.5
+      ],
+      "peak": 248,
+      "core_size": [
+        3,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 49,
+      "camera_xy": [
+        561.5,
+        320.4
+      ],
+      "upright_xy": [
+        717.5,
+        398.6
+      ],
+      "peak": 209,
+      "core_size": [
+        2,
+        6
+      ],
+      "status": "review",
+      "flags": [
+        "multiple_bright_regions"
+      ]
+    },
+    {
+      "index": 50,
+      "camera_xy": [
+        579.5,
+        334.5
+      ],
+      "upright_xy": [
+        699.5,
+        384.5
+      ],
+      "peak": 224,
+      "core_size": [
+        2,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 51,
+      "camera_xy": [
+        580.6,
+        346.9
+      ],
+      "upright_xy": [
+        698.4,
+        372.1
+      ],
+      "peak": 213,
+      "core_size": [
+        2,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 52,
+      "camera_xy": [
+        582.4,
+        360.2
+      ],
+      "upright_xy": [
+        696.6,
+        358.8
+      ],
+      "peak": 209,
+      "core_size": [
+        2,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 53,
+      "camera_xy": [
+        584.0,
+        373.5
+      ],
+      "upright_xy": [
+        695.0,
+        345.5
+      ],
+      "peak": 234,
+      "core_size": [
+        3,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 54,
+      "camera_xy": [
+        585.3,
+        385.9
+      ],
+      "upright_xy": [
+        693.7,
+        333.1
+      ],
+      "peak": 218,
+      "core_size": [
+        2,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 55,
+      "camera_xy": [
+        597.3,
+        384.7
+      ],
+      "upright_xy": [
+        681.7,
+        334.3
+      ],
+      "peak": 251,
+      "core_size": [
+        4,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 56,
+      "camera_xy": [
+        602.3,
+        372.8
+      ],
+      "upright_xy": [
+        676.7,
+        346.2
+      ],
+      "peak": 251,
+      "core_size": [
+        4,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 57,
+      "camera_xy": [
+        607.4,
+        360.9
+      ],
+      "upright_xy": [
+        671.6,
+        358.1
+      ],
+      "peak": 251,
+      "core_size": [
+        4,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 58,
+      "camera_xy": [
+        612.4,
+        348.6
+      ],
+      "upright_xy": [
+        666.6,
+        370.4
+      ],
+      "peak": 251,
+      "core_size": [
+        4,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 59,
+      "camera_xy": [
+        617.5,
+        336.8
+      ],
+      "upright_xy": [
+        661.5,
+        382.2
+      ],
+      "peak": 251,
+      "core_size": [
+        4,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 60,
+      "camera_xy": [
+        622.6,
+        325.0
+      ],
+      "upright_xy": [
+        656.4,
+        394.0
+      ],
+      "peak": 252,
+      "core_size": [
+        4,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 61,
+      "camera_xy": [
+        627.6,
+        313.4
+      ],
+      "upright_xy": [
+        651.4,
+        405.6
+      ],
+      "peak": 251,
+      "core_size": [
+        4,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 62,
+      "camera_xy": [
+        632.8,
+        301.8
+      ],
+      "upright_xy": [
+        646.2,
+        417.2
+      ],
+      "peak": 251,
+      "core_size": [
+        4,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 63,
+      "camera_xy": [
+        637.8,
+        290.2
+      ],
+      "upright_xy": [
+        641.2,
+        428.8
+      ],
+      "peak": 251,
+      "core_size": [
+        4,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 64,
+      "camera_xy": [
+        642.6,
+        278.6
+      ],
+      "upright_xy": [
+        636.4,
+        440.4
+      ],
+      "peak": 251,
+      "core_size": [
+        4,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 65,
+      "camera_xy": [
+        647.2,
+        267.3
+      ],
+      "upright_xy": [
+        631.8,
+        451.7
+      ],
+      "peak": 251,
+      "core_size": [
+        4,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 66,
+      "camera_xy": [
+        651.9,
+        256.1
+      ],
+      "upright_xy": [
+        627.1,
+        462.9
+      ],
+      "peak": 251,
+      "core_size": [
+        3,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 67,
+      "camera_xy": [
+        656.9,
+        244.7
+      ],
+      "upright_xy": [
+        622.1,
+        474.3
+      ],
+      "peak": 251,
+      "core_size": [
+        3,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 68,
+      "camera_xy": [
+        661.5,
+        232.8
+      ],
+      "upright_xy": [
+        617.5,
+        486.2
+      ],
+      "peak": 252,
+      "core_size": [
+        4,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 69,
+      "camera_xy": [
+        666.1,
+        221.9
+      ],
+      "upright_xy": [
+        612.9,
+        497.1
+      ],
+      "peak": 251,
+      "core_size": [
+        4,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 70,
+      "camera_xy": [
+        671.5,
+        210.6
+      ],
+      "upright_xy": [
+        607.5,
+        508.4
+      ],
+      "peak": 251,
+      "core_size": [
+        6,
+        9
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 71,
+      "camera_xy": [
+        672.3,
+        207.9
+      ],
+      "upright_xy": [
+        606.7,
+        511.1
+      ],
+      "peak": 252,
+      "core_size": [
+        6,
+        9
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 72,
+      "camera_xy": [
+        666.2,
+        219.7
+      ],
+      "upright_xy": [
+        612.8,
+        499.3
+      ],
+      "peak": 251,
+      "core_size": [
+        3,
+        6
+      ],
+      "status": "review",
+      "flags": [
+        "multiple_bright_regions"
+      ]
+    },
+    {
+      "index": 73,
+      "camera_xy": [
+        677.5,
+        232.2
+      ],
+      "upright_xy": [
+        601.5,
+        486.8
+      ],
+      "peak": 251,
+      "core_size": [
+        2,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 74,
+      "camera_xy": [
+        679.1,
+        243.5
+      ],
+      "upright_xy": [
+        599.9,
+        475.5
+      ],
+      "peak": 252,
+      "core_size": [
+        3,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 75,
+      "camera_xy": [
+        680.9,
+        255.9
+      ],
+      "upright_xy": [
+        598.1,
+        463.1
+      ],
+      "peak": 251,
+      "core_size": [
+        3,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 76,
+      "camera_xy": [
+        682.5,
+        267.5
+      ],
+      "upright_xy": [
+        596.5,
+        451.5
+      ],
+      "peak": 252,
+      "core_size": [
+        2,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 77,
+      "camera_xy": [
+        684.2,
+        280.2
+      ],
+      "upright_xy": [
+        594.8,
+        438.8
+      ],
+      "peak": 251,
+      "core_size": [
+        3,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 78,
+      "camera_xy": [
+        685.9,
+        292.6
+      ],
+      "upright_xy": [
+        593.1,
+        426.4
+      ],
+      "peak": 251,
+      "core_size": [
+        3,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 79,
+      "camera_xy": [
+        688.0,
+        305.0
+      ],
+      "upright_xy": [
+        591.0,
+        414.0
+      ],
+      "peak": 252,
+      "core_size": [
+        3,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 80,
+      "camera_xy": [
+        690.4,
+        317.6
+      ],
+      "upright_xy": [
+        588.6,
+        401.4
+      ],
+      "peak": 252,
+      "core_size": [
+        4,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 81,
+      "camera_xy": [
+        692.5,
+        331.0
+      ],
+      "upright_xy": [
+        586.5,
+        388.0
+      ],
+      "peak": 245,
+      "core_size": [
+        2,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 82,
+      "camera_xy": [
+        693.6,
+        342.0
+      ],
+      "upright_xy": [
+        585.4,
+        377.0
+      ],
+      "peak": 251,
+      "core_size": [
+        2,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 83,
+      "camera_xy": [
+        696.1,
+        361.6
+      ],
+      "upright_xy": [
+        582.9,
+        357.4
+      ],
+      "peak": 252,
+      "core_size": [
+        3,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 84,
+      "camera_xy": [
+        697.5,
+        374.5
+      ],
+      "upright_xy": [
+        581.5,
+        344.5
+      ],
+      "peak": 252,
+      "core_size": [
+        2,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 85,
+      "camera_xy": [
+        699.3,
+        387.2
+      ],
+      "upright_xy": [
+        579.7,
+        331.8
+      ],
+      "peak": 251,
+      "core_size": [
+        3,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 86,
+      "camera_xy": [
+        700.6,
+        400.8
+      ],
+      "upright_xy": [
+        578.4,
+        318.2
+      ],
+      "peak": 251,
+      "core_size": [
+        3,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 87,
+      "camera_xy": [
+        702.4,
+        414.0
+      ],
+      "upright_xy": [
+        576.6,
+        305.0
+      ],
+      "peak": 251,
+      "core_size": [
+        2,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 88,
+      "camera_xy": [
+        704.0,
+        427.5
+      ],
+      "upright_xy": [
+        575.0,
+        291.5
+      ],
+      "peak": 251,
+      "core_size": [
+        3,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 89,
+      "camera_xy": [
+        705.4,
+        441.0
+      ],
+      "upright_xy": [
+        573.6,
+        278.0
+      ],
+      "peak": 250,
+      "core_size": [
+        2,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 90,
+      "camera_xy": [
+        707.4,
+        455.0
+      ],
+      "upright_xy": [
+        571.6,
+        264.0
+      ],
+      "peak": 252,
+      "core_size": [
+        2,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 91,
+      "camera_xy": [
+        708.5,
+        468.0
+      ],
+      "upright_xy": [
+        570.5,
+        251.0
+      ],
+      "peak": 251,
+      "core_size": [
+        2,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 92,
+      "camera_xy": [
+        710.7,
+        483.0
+      ],
+      "upright_xy": [
+        568.3,
+        236.0
+      ],
+      "peak": 251,
+      "core_size": [
+        3,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 93,
+      "camera_xy": [
+        712.8,
+        496.5
+      ],
+      "upright_xy": [
+        566.2,
+        222.5
+      ],
+      "peak": 252,
+      "core_size": [
+        3,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 94,
+      "camera_xy": [
+        713.5,
+        510.0
+      ],
+      "upright_xy": [
+        565.5,
+        209.0
+      ],
+      "peak": 251,
+      "core_size": [
+        2,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 95,
+      "camera_xy": [
+        724.3,
+        517.3
+      ],
+      "upright_xy": [
+        554.7,
+        201.7
+      ],
+      "peak": 210,
+      "core_size": [
+        3,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 96,
+      "camera_xy": [
+        729.3,
+        504.3
+      ],
+      "upright_xy": [
+        549.7,
+        214.7
+      ],
+      "peak": 226,
+      "core_size": [
+        3,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 97,
+      "camera_xy": [
+        734.5,
+        491.5
+      ],
+      "upright_xy": [
+        544.5,
+        227.5
+      ],
+      "peak": 218,
+      "core_size": [
+        2,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 98,
+      "camera_xy": [
+        739.8,
+        478.2
+      ],
+      "upright_xy": [
+        539.2,
+        240.8
+      ],
+      "peak": 200,
+      "core_size": [
+        3,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 99,
+      "camera_xy": [
+        744.4,
+        465.9
+      ],
+      "upright_xy": [
+        534.6,
+        253.1
+      ],
+      "peak": 230,
+      "core_size": [
+        2,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 100,
+      "camera_xy": [
+        749.7,
+        453.1
+      ],
+      "upright_xy": [
+        529.3,
+        265.9
+      ],
+      "peak": 219,
+      "core_size": [
+        3,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 101,
+      "camera_xy": [
+        755.4,
+        439.4
+      ],
+      "upright_xy": [
+        523.6,
+        279.6
+      ],
+      "peak": 210,
+      "core_size": [
+        2,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 102,
+      "camera_xy": [
+        760.0,
+        427.0
+      ],
+      "upright_xy": [
+        519.0,
+        292.0
+      ],
+      "peak": 224,
+      "core_size": [
+        3,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 103,
+      "camera_xy": [
+        764.6,
+        415.6
+      ],
+      "upright_xy": [
+        514.4,
+        303.4
+      ],
+      "peak": 217,
+      "core_size": [
+        2,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 104,
+      "camera_xy": [
+        769.6,
+        402.5
+      ],
+      "upright_xy": [
+        509.4,
+        316.5
+      ],
+      "peak": 212,
+      "core_size": [
+        3,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 105,
+      "camera_xy": [
+        774.5,
+        390.5
+      ],
+      "upright_xy": [
+        504.5,
+        328.5
+      ],
+      "peak": 192,
+      "core_size": [
+        2,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 106,
+      "camera_xy": [
+        779.1,
+        378.1
+      ],
+      "upright_xy": [
+        499.9,
+        340.9
+      ],
+      "peak": 209,
+      "core_size": [
+        3,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 107,
+      "camera_xy": [
+        784.0,
+        366.2
+      ],
+      "upright_xy": [
+        495.0,
+        352.8
+      ],
+      "peak": 187,
+      "core_size": [
+        3,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 108,
+      "camera_xy": [
+        789.0,
+        353.7
+      ],
+      "upright_xy": [
+        490.0,
+        365.3
+      ],
+      "peak": 176,
+      "core_size": [
+        3,
+        6
+      ],
+      "status": "review",
+      "flags": [
+        "large_jump_to_neighbor"
+      ]
+    },
+    {
+      "index": 109,
+      "camera_xy": [
+        811.8,
+        345.5
+      ],
+      "upright_xy": [
+        467.2,
+        373.5
+      ],
+      "peak": 191,
+      "core_size": [
+        3,
+        6
+      ],
+      "status": "review",
+      "flags": [
+        "large_jump_to_neighbor"
+      ]
+    },
+    {
+      "index": 110,
+      "camera_xy": [
+        809.8,
+        331.4
+      ],
+      "upright_xy": [
+        469.2,
+        387.6
+      ],
+      "peak": 245,
+      "core_size": [
+        3,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 111,
+      "camera_xy": [
+        807.7,
+        319.2
+      ],
+      "upright_xy": [
+        471.3,
+        399.8
+      ],
+      "peak": 252,
+      "core_size": [
+        3,
+        8
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 112,
+      "camera_xy": [
+        808.0,
+        322.6
+      ],
+      "upright_xy": [
+        471.0,
+        396.4
+      ],
+      "peak": 252,
+      "core_size": [
+        4,
+        9
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 113,
+      "camera_xy": [
+        809.6,
+        335.6
+      ],
+      "upright_xy": [
+        469.4,
+        383.4
+      ],
+      "peak": 252,
+      "core_size": [
+        4,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 114,
+      "camera_xy": [
+        812.0,
+        348.9
+      ],
+      "upright_xy": [
+        467.0,
+        370.1
+      ],
+      "peak": 252,
+      "core_size": [
+        3,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 115,
+      "camera_xy": [
+        814.0,
+        361.7
+      ],
+      "upright_xy": [
+        465.0,
+        357.3
+      ],
+      "peak": 252,
+      "core_size": [
+        3,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 116,
+      "camera_xy": [
+        815.9,
+        374.6
+      ],
+      "upright_xy": [
+        463.1,
+        344.4
+      ],
+      "peak": 252,
+      "core_size": [
+        3,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 117,
+      "camera_xy": [
+        817.9,
+        387.5
+      ],
+      "upright_xy": [
+        461.1,
+        331.5
+      ],
+      "peak": 251,
+      "core_size": [
+        3,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 118,
+      "camera_xy": [
+        819.7,
+        400.8
+      ],
+      "upright_xy": [
+        459.3,
+        318.2
+      ],
+      "peak": 251,
+      "core_size": [
+        4,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 119,
+      "camera_xy": [
+        821.9,
+        414.0
+      ],
+      "upright_xy": [
+        457.1,
+        305.0
+      ],
+      "peak": 252,
+      "core_size": [
+        3,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 120,
+      "camera_xy": [
+        836.9,
+        405.8
+      ],
+      "upright_xy": [
+        442.1,
+        313.2
+      ],
+      "peak": 248,
+      "core_size": [
+        3,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 121,
+      "camera_xy": [
+        842.4,
+        395.1
+      ],
+      "upright_xy": [
+        436.6,
+        323.9
+      ],
+      "peak": 249,
+      "core_size": [
+        4,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 122,
+      "camera_xy": [
+        848.7,
+        383.2
+      ],
+      "upright_xy": [
+        430.3,
+        335.8
+      ],
+      "peak": 251,
+      "core_size": [
+        4,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 123,
+      "camera_xy": [
+        854.3,
+        371.8
+      ],
+      "upright_xy": [
+        424.7,
+        347.2
+      ],
+      "peak": 234,
+      "core_size": [
+        4,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 124,
+      "camera_xy": [
+        860.5,
+        360.4
+      ],
+      "upright_xy": [
+        418.5,
+        358.6
+      ],
+      "peak": 230,
+      "core_size": [
+        4,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 125,
+      "camera_xy": [
+        867.6,
+        355.2
+      ],
+      "upright_xy": [
+        411.4,
+        363.8
+      ],
+      "peak": 251,
+      "core_size": [
+        7,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 126,
+      "camera_xy": [
+        880.4,
+        353.4
+      ],
+      "upright_xy": [
+        398.6,
+        365.6
+      ],
+      "peak": 252,
+      "core_size": [
+        8,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 127,
+      "camera_xy": [
+        894.5,
+        352.0
+      ],
+      "upright_xy": [
+        384.5,
+        367.0
+      ],
+      "peak": 252,
+      "core_size": [
+        8,
+        3
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 128,
+      "camera_xy": [
+        908.0,
+        351.0
+      ],
+      "upright_xy": [
+        371.0,
+        368.0
+      ],
+      "peak": 252,
+      "core_size": [
+        9,
+        3
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 129,
+      "camera_xy": [
+        910.2,
+        357.8
+      ],
+      "upright_xy": [
+        368.8,
+        361.2
+      ],
+      "peak": 252,
+      "core_size": [
+        5,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 130,
+      "camera_xy": [
+        908.9,
+        370.3
+      ],
+      "upright_xy": [
+        370.1,
+        348.7
+      ],
+      "peak": 251,
+      "core_size": [
+        5,
+        8
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 131,
+      "camera_xy": [
+        906.4,
+        383.1
+      ],
+      "upright_xy": [
+        372.6,
+        335.9
+      ],
+      "peak": 252,
+      "core_size": [
+        4,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 132,
+      "camera_xy": [
+        903.4,
+        395.5
+      ],
+      "upright_xy": [
+        375.6,
+        323.5
+      ],
+      "peak": 251,
+      "core_size": [
+        4,
+        8
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 133,
+      "camera_xy": [
+        899.5,
+        407.8
+      ],
+      "upright_xy": [
+        379.5,
+        311.2
+      ],
+      "peak": 251,
+      "core_size": [
+        4,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 134,
+      "camera_xy": [
+        895.2,
+        420.0
+      ],
+      "upright_xy": [
+        383.8,
+        299.0
+      ],
+      "peak": 252,
+      "core_size": [
+        5,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 135,
+      "camera_xy": [
+        890.2,
+        431.7
+      ],
+      "upright_xy": [
+        388.8,
+        287.3
+      ],
+      "peak": 252,
+      "core_size": [
+        5,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 136,
+      "camera_xy": [
+        884.1,
+        443.5
+      ],
+      "upright_xy": [
+        394.9,
+        275.5
+      ],
+      "peak": 251,
+      "core_size": [
+        5,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 137,
+      "camera_xy": [
+        877.0,
+        455.0
+      ],
+      "upright_xy": [
+        402.0,
+        264.0
+      ],
+      "peak": 252,
+      "core_size": [
+        5,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 138,
+      "camera_xy": [
+        869.2,
+        466.1
+      ],
+      "upright_xy": [
+        409.8,
+        252.9
+      ],
+      "peak": 251,
+      "core_size": [
+        5,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 139,
+      "camera_xy": [
+        861.8,
+        475.8
+      ],
+      "upright_xy": [
+        417.2,
+        243.2
+      ],
+      "peak": 247,
+      "core_size": [
+        4,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 140,
+      "camera_xy": [
+        852.5,
+        486.0
+      ],
+      "upright_xy": [
+        426.5,
+        233.0
+      ],
+      "peak": 242,
+      "core_size": [
+        4,
+        3
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 141,
+      "camera_xy": [
+        842.7,
+        495.7
+      ],
+      "upright_xy": [
+        436.3,
+        223.3
+      ],
+      "peak": 224,
+      "core_size": [
+        4,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 142,
+      "camera_xy": [
+        832.7,
+        504.7
+      ],
+      "upright_xy": [
+        446.3,
+        214.3
+      ],
+      "peak": 222,
+      "core_size": [
+        4,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 143,
+      "camera_xy": [
+        821.1,
+        513.3
+      ],
+      "upright_xy": [
+        457.9,
+        205.7
+      ],
+      "peak": 211,
+      "core_size": [
+        5,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 144,
+      "camera_xy": [
+        810.0,
+        521.0
+      ],
+      "upright_xy": [
+        469.0,
+        198.0
+      ],
+      "peak": 244,
+      "core_size": [
+        5,
+        3
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 145,
+      "camera_xy": [
+        798.6,
+        527.5
+      ],
+      "upright_xy": [
+        480.4,
+        191.5
+      ],
+      "peak": 239,
+      "core_size": [
+        5,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 146,
+      "camera_xy": [
+        785.7,
+        533.7
+      ],
+      "upright_xy": [
+        493.3,
+        185.3
+      ],
+      "peak": 227,
+      "core_size": [
+        5,
+        3
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 147,
+      "camera_xy": [
+        772.5,
+        539.9
+      ],
+      "upright_xy": [
+        506.5,
+        179.1
+      ],
+      "peak": 250,
+      "core_size": [
+        6,
+        3
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 148,
+      "camera_xy": [
+        759.2,
+        544.8
+      ],
+      "upright_xy": [
+        519.8,
+        174.2
+      ],
+      "peak": 251,
+      "core_size": [
+        6,
+        3
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 149,
+      "camera_xy": [
+        746.7,
+        547.9
+      ],
+      "upright_xy": [
+        532.3,
+        171.1
+      ],
+      "peak": 251,
+      "core_size": [
+        6,
+        3
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 150,
+      "camera_xy": [
+        731.8,
+        551.8
+      ],
+      "upright_xy": [
+        547.2,
+        167.2
+      ],
+      "peak": 251,
+      "core_size": [
+        7,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 151,
+      "camera_xy": [
+        718.5,
+        554.0
+      ],
+      "upright_xy": [
+        560.5,
+        165.0
+      ],
+      "peak": 251,
+      "core_size": [
+        6,
+        3
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 152,
+      "camera_xy": [
+        704.0,
+        555.5
+      ],
+      "upright_xy": [
+        575.0,
+        163.5
+      ],
+      "peak": 252,
+      "core_size": [
+        7,
+        2
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 153,
+      "camera_xy": [
+        690.0,
+        556.1
+      ],
+      "upright_xy": [
+        589.0,
+        162.9
+      ],
+      "peak": 252,
+      "core_size": [
+        7,
+        3
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 154,
+      "camera_xy": [
+        675.6,
+        555.8
+      ],
+      "upright_xy": [
+        603.4,
+        163.2
+      ],
+      "peak": 251,
+      "core_size": [
+        7,
+        3
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 155,
+      "camera_xy": [
+        661.6,
+        554.9
+      ],
+      "upright_xy": [
+        617.4,
+        164.1
+      ],
+      "peak": 252,
+      "core_size": [
+        6,
+        3
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 156,
+      "camera_xy": [
+        647.5,
+        553.0
+      ],
+      "upright_xy": [
+        631.5,
+        166.0
+      ],
+      "peak": 246,
+      "core_size": [
+        6,
+        3
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 157,
+      "camera_xy": [
+        634.0,
+        550.1
+      ],
+      "upright_xy": [
+        645.0,
+        168.9
+      ],
+      "peak": 234,
+      "core_size": [
+        7,
+        3
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 158,
+      "camera_xy": [
+        619.3,
+        546.6
+      ],
+      "upright_xy": [
+        659.7,
+        172.4
+      ],
+      "peak": 248,
+      "core_size": [
+        6,
+        2
+      ],
+      "status": "review",
+      "flags": [
+        "large_jump_to_neighbor"
+      ]
+    },
+    {
+      "index": 159,
+      "camera_xy": [
+        596.5,
+        538.9
+      ],
+      "upright_xy": [
+        682.5,
+        180.1
+      ],
+      "peak": 235,
+      "core_size": [
+        6,
+        3
+      ],
+      "status": "review",
+      "flags": [
+        "large_jump_to_neighbor"
+      ]
+    },
+    {
+      "index": 160,
+      "camera_xy": [
+        583.5,
+        533.1
+      ],
+      "upright_xy": [
+        695.5,
+        185.9
+      ],
+      "peak": 251,
+      "core_size": [
+        6,
+        3
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 161,
+      "camera_xy": [
+        570.3,
+        526.1
+      ],
+      "upright_xy": [
+        708.7,
+        192.9
+      ],
+      "peak": 244,
+      "core_size": [
+        6,
+        3
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 162,
+      "camera_xy": [
+        558.5,
+        518.5
+      ],
+      "upright_xy": [
+        720.5,
+        200.5
+      ],
+      "peak": 210,
+      "core_size": [
+        4,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 163,
+      "camera_xy": [
+        547.3,
+        511.0
+      ],
+      "upright_xy": [
+        731.7,
+        208.0
+      ],
+      "peak": 218,
+      "core_size": [
+        4,
+        3
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 164,
+      "camera_xy": [
+        536.2,
+        502.5
+      ],
+      "upright_xy": [
+        742.8,
+        216.5
+      ],
+      "peak": 219,
+      "core_size": [
+        4,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 165,
+      "camera_xy": [
+        526.3,
+        493.7
+      ],
+      "upright_xy": [
+        752.7,
+        225.3
+      ],
+      "peak": 198,
+      "core_size": [
+        4,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 166,
+      "camera_xy": [
+        516.2,
+        483.9
+      ],
+      "upright_xy": [
+        762.8,
+        235.1
+      ],
+      "peak": 208,
+      "core_size": [
+        4,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 167,
+      "camera_xy": [
+        508.0,
+        474.3
+      ],
+      "upright_xy": [
+        771.0,
+        244.7
+      ],
+      "peak": 218,
+      "core_size": [
+        3,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 168,
+      "camera_xy": [
+        499.7,
+        463.6
+      ],
+      "upright_xy": [
+        779.3,
+        255.4
+      ],
+      "peak": 225,
+      "core_size": [
+        4,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 169,
+      "camera_xy": [
+        492.0,
+        452.5
+      ],
+      "upright_xy": [
+        787.0,
+        266.5
+      ],
+      "peak": 248,
+      "core_size": [
+        5,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 170,
+      "camera_xy": [
+        485.4,
+        441.0
+      ],
+      "upright_xy": [
+        793.6,
+        278.0
+      ],
+      "peak": 251,
+      "core_size": [
+        4,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 171,
+      "camera_xy": [
+        479.2,
+        429.3
+      ],
+      "upright_xy": [
+        799.8,
+        289.7
+      ],
+      "peak": 251,
+      "core_size": [
+        5,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 172,
+      "camera_xy": [
+        474.0,
+        417.5
+      ],
+      "upright_xy": [
+        805.0,
+        301.5
+      ],
+      "peak": 251,
+      "core_size": [
+        5,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 173,
+      "camera_xy": [
+        469.8,
+        406.0
+      ],
+      "upright_xy": [
+        809.2,
+        313.0
+      ],
+      "peak": 250,
+      "core_size": [
+        5,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 174,
+      "camera_xy": [
+        466.0,
+        393.5
+      ],
+      "upright_xy": [
+        813.0,
+        325.5
+      ],
+      "peak": 251,
+      "core_size": [
+        5,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 175,
+      "camera_xy": [
+        463.5,
+        380.9
+      ],
+      "upright_xy": [
+        815.5,
+        338.1
+      ],
+      "peak": 252,
+      "core_size": [
+        4,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 176,
+      "camera_xy": [
+        461.8,
+        367.9
+      ],
+      "upright_xy": [
+        817.2,
+        351.1
+      ],
+      "peak": 252,
+      "core_size": [
+        4,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 177,
+      "camera_xy": [
+        451.7,
+        354.5
+      ],
+      "upright_xy": [
+        827.3,
+        364.5
+      ],
+      "peak": 251,
+      "core_size": [
+        9,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 178,
+      "camera_xy": [
+        440.0,
+        368.8
+      ],
+      "upright_xy": [
+        839.0,
+        350.2
+      ],
+      "peak": 233,
+      "core_size": [
+        3,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 179,
+      "camera_xy": [
+        442.0,
+        382.0
+      ],
+      "upright_xy": [
+        837.0,
+        337.0
+      ],
+      "peak": 244,
+      "core_size": [
+        3,
+        3
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 180,
+      "camera_xy": [
+        445.4,
+        395.4
+      ],
+      "upright_xy": [
+        833.6,
+        323.6
+      ],
+      "peak": 252,
+      "core_size": [
+        4,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 181,
+      "camera_xy": [
+        449.2,
+        407.7
+      ],
+      "upright_xy": [
+        829.8,
+        311.3
+      ],
+      "peak": 251,
+      "core_size": [
+        4,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 182,
+      "camera_xy": [
+        453.0,
+        420.0
+      ],
+      "upright_xy": [
+        826.0,
+        299.0
+      ],
+      "peak": 235,
+      "core_size": [
+        3,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 183,
+      "camera_xy": [
+        457.8,
+        433.0
+      ],
+      "upright_xy": [
+        821.2,
+        286.0
+      ],
+      "peak": 243,
+      "core_size": [
+        4,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 184,
+      "camera_xy": [
+        464.2,
+        445.5
+      ],
+      "upright_xy": [
+        814.8,
+        273.5
+      ],
+      "peak": 246,
+      "core_size": [
+        4,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 185,
+      "camera_xy": [
+        470.8,
+        457.1
+      ],
+      "upright_xy": [
+        808.2,
+        261.9
+      ],
+      "peak": 250,
+      "core_size": [
+        5,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 186,
+      "camera_xy": [
+        478.3,
+        469.2
+      ],
+      "upright_xy": [
+        800.7,
+        249.8
+      ],
+      "peak": 248,
+      "core_size": [
+        4,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 187,
+      "camera_xy": [
+        486.4,
+        480.3
+      ],
+      "upright_xy": [
+        792.6,
+        238.7
+      ],
+      "peak": 250,
+      "core_size": [
+        4,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 188,
+      "camera_xy": [
+        494.5,
+        490.6
+      ],
+      "upright_xy": [
+        784.5,
+        228.4
+      ],
+      "peak": 246,
+      "core_size": [
+        4,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 189,
+      "camera_xy": [
+        504.3,
+        501.4
+      ],
+      "upright_xy": [
+        774.7,
+        217.6
+      ],
+      "peak": 250,
+      "core_size": [
+        5,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 190,
+      "camera_xy": [
+        514.7,
+        511.6
+      ],
+      "upright_xy": [
+        764.3,
+        207.4
+      ],
+      "peak": 248,
+      "core_size": [
+        5,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 191,
+      "camera_xy": [
+        525.5,
+        520.5
+      ],
+      "upright_xy": [
+        753.5,
+        198.5
+      ],
+      "peak": 248,
+      "core_size": [
+        6,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 192,
+      "camera_xy": [
+        536.8,
+        529.3
+      ],
+      "upright_xy": [
+        742.2,
+        189.7
+      ],
+      "peak": 250,
+      "core_size": [
+        6,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 193,
+      "camera_xy": [
+        548.7,
+        537.5
+      ],
+      "upright_xy": [
+        730.3,
+        181.5
+      ],
+      "peak": 251,
+      "core_size": [
+        6,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 194,
+      "camera_xy": [
+        561.0,
+        544.8
+      ],
+      "upright_xy": [
+        718.0,
+        174.2
+      ],
+      "peak": 250,
+      "core_size": [
+        7,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 195,
+      "camera_xy": [
+        574.0,
+        551.6
+      ],
+      "upright_xy": [
+        705.0,
+        167.4
+      ],
+      "peak": 250,
+      "core_size": [
+        7,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 196,
+      "camera_xy": [
+        587.1,
+        557.5
+      ],
+      "upright_xy": [
+        691.9,
+        161.5
+      ],
+      "peak": 251,
+      "core_size": [
+        7,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 197,
+      "camera_xy": [
+        601.1,
+        563.2
+      ],
+      "upright_xy": [
+        677.9,
+        155.8
+      ],
+      "peak": 252,
+      "core_size": [
+        7,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 198,
+      "camera_xy": [
+        615.2,
+        567.5
+      ],
+      "upright_xy": [
+        663.8,
+        151.5
+      ],
+      "peak": 252,
+      "core_size": [
+        7,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 199,
+      "camera_xy": [
+        629.3,
+        570.7
+      ],
+      "upright_xy": [
+        649.7,
+        148.3
+      ],
+      "peak": 251,
+      "core_size": [
+        8,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 200,
+      "camera_xy": [
+        643.0,
+        573.6
+      ],
+      "upright_xy": [
+        636.0,
+        145.4
+      ],
+      "peak": 251,
+      "core_size": [
+        7,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 201,
+      "camera_xy": [
+        658.4,
+        576.1
+      ],
+      "upright_xy": [
+        620.6,
+        142.9
+      ],
+      "peak": 252,
+      "core_size": [
+        6,
+        3
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 202,
+      "camera_xy": [
+        673.3,
+        577.0
+      ],
+      "upright_xy": [
+        605.7,
+        142.0
+      ],
+      "peak": 252,
+      "core_size": [
+        7,
+        3
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 203,
+      "camera_xy": [
+        687.8,
+        577.0
+      ],
+      "upright_xy": [
+        591.2,
+        142.0
+      ],
+      "peak": 252,
+      "core_size": [
+        8,
+        3
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 204,
+      "camera_xy": [
+        702.4,
+        576.9
+      ],
+      "upright_xy": [
+        576.6,
+        142.1
+      ],
+      "peak": 252,
+      "core_size": [
+        8,
+        3
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 205,
+      "camera_xy": [
+        717.8,
+        575.5
+      ],
+      "upright_xy": [
+        561.2,
+        143.5
+      ],
+      "peak": 252,
+      "core_size": [
+        7,
+        2
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 206,
+      "camera_xy": [
+        732.4,
+        573.1
+      ],
+      "upright_xy": [
+        546.6,
+        145.9
+      ],
+      "peak": 252,
+      "core_size": [
+        7,
+        3
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 207,
+      "camera_xy": [
+        746.7,
+        570.2
+      ],
+      "upright_xy": [
+        532.3,
+        148.8
+      ],
+      "peak": 250,
+      "core_size": [
+        8,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 208,
+      "camera_xy": [
+        760.9,
+        566.2
+      ],
+      "upright_xy": [
+        518.1,
+        152.8
+      ],
+      "peak": 251,
+      "core_size": [
+        7,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 209,
+      "camera_xy": [
+        774.7,
+        561.4
+      ],
+      "upright_xy": [
+        504.3,
+        157.6
+      ],
+      "peak": 251,
+      "core_size": [
+        7,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 210,
+      "camera_xy": [
+        788.8,
+        555.8
+      ],
+      "upright_xy": [
+        490.2,
+        163.2
+      ],
+      "peak": 251,
+      "core_size": [
+        7,
+        3
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 211,
+      "camera_xy": [
+        801.7,
+        549.8
+      ],
+      "upright_xy": [
+        477.3,
+        169.2
+      ],
+      "peak": 246,
+      "core_size": [
+        6,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 212,
+      "camera_xy": [
+        814.5,
+        542.9
+      ],
+      "upright_xy": [
+        464.5,
+        176.1
+      ],
+      "peak": 249,
+      "core_size": [
+        6,
+        3
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 213,
+      "camera_xy": [
+        826.5,
+        535.4
+      ],
+      "upright_xy": [
+        452.5,
+        183.6
+      ],
+      "peak": 251,
+      "core_size": [
+        6,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 214,
+      "camera_xy": [
+        837.8,
+        527.3
+      ],
+      "upright_xy": [
+        441.2,
+        191.7
+      ],
+      "peak": 248,
+      "core_size": [
+        5,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 215,
+      "camera_xy": [
+        849.4,
+        518.1
+      ],
+      "upright_xy": [
+        429.6,
+        200.9
+      ],
+      "peak": 248,
+      "core_size": [
+        6,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 216,
+      "camera_xy": [
+        860.1,
+        508.5
+      ],
+      "upright_xy": [
+        418.9,
+        210.5
+      ],
+      "peak": 250,
+      "core_size": [
+        5,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 217,
+      "camera_xy": [
+        869.7,
+        498.7
+      ],
+      "upright_xy": [
+        409.3,
+        220.3
+      ],
+      "peak": 252,
+      "core_size": [
+        6,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 218,
+      "camera_xy": [
+        879.2,
+        488.2
+      ],
+      "upright_xy": [
+        399.8,
+        230.8
+      ],
+      "peak": 250,
+      "core_size": [
+        5,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 219,
+      "camera_xy": [
+        887.9,
+        476.7
+      ],
+      "upright_xy": [
+        391.1,
+        242.3
+      ],
+      "peak": 252,
+      "core_size": [
+        5,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 220,
+      "camera_xy": [
+        896.0,
+        465.0
+      ],
+      "upright_xy": [
+        383.0,
+        254.0
+      ],
+      "peak": 250,
+      "core_size": [
+        5,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 221,
+      "camera_xy": [
+        902.7,
+        453.8
+      ],
+      "upright_xy": [
+        376.3,
+        265.2
+      ],
+      "peak": 252,
+      "core_size": [
+        4,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 222,
+      "camera_xy": [
+        909.2,
+        441.2
+      ],
+      "upright_xy": [
+        369.8,
+        277.8
+      ],
+      "peak": 242,
+      "core_size": [
+        3,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 223,
+      "camera_xy": [
+        914.2,
+        429.6
+      ],
+      "upright_xy": [
+        364.8,
+        289.4
+      ],
+      "peak": 251,
+      "core_size": [
+        5,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 224,
+      "camera_xy": [
+        919.0,
+        416.4
+      ],
+      "upright_xy": [
+        360.0,
+        302.6
+      ],
+      "peak": 250,
+      "core_size": [
+        5,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 225,
+      "camera_xy": [
+        923.3,
+        403.6
+      ],
+      "upright_xy": [
+        355.7,
+        315.4
+      ],
+      "peak": 228,
+      "core_size": [
+        4,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 226,
+      "camera_xy": [
+        927.0,
+        390.0
+      ],
+      "upright_xy": [
+        352.0,
+        329.0
+      ],
+      "peak": 227,
+      "core_size": [
+        3,
+        3
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 227,
+      "camera_xy": [
+        928.8,
+        376.9
+      ],
+      "upright_xy": [
+        350.2,
+        342.1
+      ],
+      "peak": 233,
+      "core_size": [
+        3,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 228,
+      "camera_xy": [
+        930.6,
+        364.5
+      ],
+      "upright_xy": [
+        348.4,
+        354.5
+      ],
+      "peak": 219,
+      "core_size": [
+        4,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 229,
+      "camera_xy": [
+        931.2,
+        350.4
+      ],
+      "upright_xy": [
+        347.8,
+        368.6
+      ],
+      "peak": 228,
+      "core_size": [
+        4,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 230,
+      "camera_xy": [
+        930.9,
+        336.7
+      ],
+      "upright_xy": [
+        348.1,
+        382.3
+      ],
+      "peak": 235,
+      "core_size": [
+        3,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 231,
+      "camera_xy": [
+        909.6,
+        330.4
+      ],
+      "upright_xy": [
+        369.4,
+        388.6
+      ],
+      "peak": 238,
+      "core_size": [
+        5,
+        2
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 232,
+      "camera_xy": [
+        896.7,
+        331.7
+      ],
+      "upright_xy": [
+        382.3,
+        387.3
+      ],
+      "peak": 248,
+      "core_size": [
+        6,
+        2
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 233,
+      "camera_xy": [
+        882.5,
+        333.5
+      ],
+      "upright_xy": [
+        396.5,
+        385.5
+      ],
+      "peak": 251,
+      "core_size": [
+        6,
+        2
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 234,
+      "camera_xy": [
+        870.0,
+        334.5
+      ],
+      "upright_xy": [
+        409.0,
+        384.5
+      ],
+      "peak": 213,
+      "core_size": [
+        5,
+        2
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 235,
+      "camera_xy": [
+        854.9,
+        336.7
+      ],
+      "upright_xy": [
+        424.1,
+        382.3
+      ],
+      "peak": 251,
+      "core_size": [
+        7,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 236,
+      "camera_xy": [
+        844.9,
+        347.0
+      ],
+      "upright_xy": [
+        434.1,
+        372.0
+      ],
+      "peak": 192,
+      "core_size": [
+        3,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 237,
+      "camera_xy": [
+        838.9,
+        359.0
+      ],
+      "upright_xy": [
+        440.1,
+        360.0
+      ],
+      "peak": 240,
+      "core_size": [
+        3,
+        5
+      ],
+      "status": "review",
+      "flags": [
+        "multiple_bright_regions"
+      ]
+    },
+    {
+      "index": 238,
+      "camera_xy": [
+        828.4,
+        372.9
+      ],
+      "upright_xy": [
+        450.6,
+        346.1
+      ],
+      "peak": 249,
+      "core_size": [
+        5,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 239,
+      "camera_xy": [
+        835.5,
+        362.7
+      ],
+      "upright_xy": [
+        443.5,
+        356.3
+      ],
+      "peak": 238,
+      "core_size": [
+        5,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 240,
+      "camera_xy": [
+        832.3,
+        348.0
+      ],
+      "upright_xy": [
+        446.7,
+        371.0
+      ],
+      "peak": 244,
+      "core_size": [
+        4,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 241,
+      "camera_xy": [
+        830.2,
+        336.2
+      ],
+      "upright_xy": [
+        448.8,
+        382.8
+      ],
+      "peak": 252,
+      "core_size": [
+        4,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 242,
+      "camera_xy": [
+        827.9,
+        323.6
+      ],
+      "upright_xy": [
+        451.1,
+        395.4
+      ],
+      "peak": 252,
+      "core_size": [
+        3,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 243,
+      "camera_xy": [
+        826.8,
+        310.3
+      ],
+      "upright_xy": [
+        452.2,
+        408.7
+      ],
+      "peak": 206,
+      "core_size": [
+        3,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 244,
+      "camera_xy": [
+        824.5,
+        297.7
+      ],
+      "upright_xy": [
+        454.5,
+        421.3
+      ],
+      "peak": 216,
+      "core_size": [
+        4,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 245,
+      "camera_xy": [
+        822.3,
+        285.7
+      ],
+      "upright_xy": [
+        456.7,
+        433.3
+      ],
+      "peak": 248,
+      "core_size": [
+        4,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 246,
+      "camera_xy": [
+        820.7,
+        273.5
+      ],
+      "upright_xy": [
+        458.3,
+        445.5
+      ],
+      "peak": 252,
+      "core_size": [
+        4,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 247,
+      "camera_xy": [
+        818.8,
+        261.8
+      ],
+      "upright_xy": [
+        460.2,
+        457.2
+      ],
+      "peak": 249,
+      "core_size": [
+        3,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 248,
+      "camera_xy": [
+        808.2,
+        254.1
+      ],
+      "upright_xy": [
+        470.8,
+        464.9
+      ],
+      "peak": 213,
+      "core_size": [
+        3,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 249,
+      "camera_xy": [
+        803.7,
+        265.1
+      ],
+      "upright_xy": [
+        475.3,
+        453.9
+      ],
+      "peak": 233,
+      "core_size": [
+        3,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 250,
+      "camera_xy": [
+        799.0,
+        276.7
+      ],
+      "upright_xy": [
+        480.0,
+        442.3
+      ],
+      "peak": 240,
+      "core_size": [
+        3,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 251,
+      "camera_xy": [
+        794.5,
+        287.5
+      ],
+      "upright_xy": [
+        484.5,
+        431.5
+      ],
+      "peak": 220,
+      "core_size": [
+        2,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 252,
+      "camera_xy": [
+        789.5,
+        300.0
+      ],
+      "upright_xy": [
+        489.5,
+        419.0
+      ],
+      "peak": 228,
+      "core_size": [
+        2,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 253,
+      "camera_xy": [
+        785.0,
+        311.0
+      ],
+      "upright_xy": [
+        494.0,
+        408.0
+      ],
+      "peak": 230,
+      "core_size": [
+        3,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 254,
+      "camera_xy": [
+        780.2,
+        322.7
+      ],
+      "upright_xy": [
+        498.8,
+        396.3
+      ],
+      "peak": 230,
+      "core_size": [
+        3,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 255,
+      "camera_xy": [
+        775.7,
+        334.3
+      ],
+      "upright_xy": [
+        503.3,
+        384.7
+      ],
+      "peak": 249,
+      "core_size": [
+        3,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 256,
+      "camera_xy": [
+        771.0,
+        346.5
+      ],
+      "upright_xy": [
+        508.0,
+        372.5
+      ],
+      "peak": 249,
+      "core_size": [
+        3,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 257,
+      "camera_xy": [
+        766.0,
+        358.0
+      ],
+      "upright_xy": [
+        513.0,
+        361.0
+      ],
+      "peak": 223,
+      "core_size": [
+        3,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 258,
+      "camera_xy": [
+        761.0,
+        370.5
+      ],
+      "upright_xy": [
+        518.0,
+        348.5
+      ],
+      "peak": 217,
+      "core_size": [
+        3,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 259,
+      "camera_xy": [
+        756.8,
+        381.3
+      ],
+      "upright_xy": [
+        522.2,
+        337.7
+      ],
+      "peak": 231,
+      "core_size": [
+        3,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 260,
+      "camera_xy": [
+        751.8,
+        394.1
+      ],
+      "upright_xy": [
+        527.2,
+        324.9
+      ],
+      "peak": 248,
+      "core_size": [
+        3,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 261,
+      "camera_xy": [
+        746.8,
+        406.5
+      ],
+      "upright_xy": [
+        532.2,
+        312.5
+      ],
+      "peak": 244,
+      "core_size": [
+        3,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 262,
+      "camera_xy": [
+        741.8,
+        418.9
+      ],
+      "upright_xy": [
+        537.2,
+        300.1
+      ],
+      "peak": 243,
+      "core_size": [
+        3,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 263,
+      "camera_xy": [
+        736.5,
+        431.5
+      ],
+      "upright_xy": [
+        542.5,
+        287.5
+      ],
+      "peak": 211,
+      "core_size": [
+        4,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 264,
+      "camera_xy": [
+        731.5,
+        444.6
+      ],
+      "upright_xy": [
+        547.5,
+        274.4
+      ],
+      "peak": 250,
+      "core_size": [
+        4,
+        6
+      ],
+      "status": "review",
+      "flags": [
+        "multiple_bright_regions"
+      ]
+    },
+    {
+      "index": 265,
+      "camera_xy": [
+        727.2,
+        452.2
+      ],
+      "upright_xy": [
+        551.8,
+        266.8
+      ],
+      "peak": 244,
+      "core_size": [
+        3,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 266,
+      "camera_xy": [
+        725.5,
+        439.3
+      ],
+      "upright_xy": [
+        553.5,
+        279.7
+      ],
+      "peak": 251,
+      "core_size": [
+        2,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 267,
+      "camera_xy": [
+        723.8,
+        426.2
+      ],
+      "upright_xy": [
+        555.2,
+        292.8
+      ],
+      "peak": 251,
+      "core_size": [
+        3,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 268,
+      "camera_xy": [
+        722.4,
+        412.2
+      ],
+      "upright_xy": [
+        556.6,
+        306.8
+      ],
+      "peak": 248,
+      "core_size": [
+        2,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 269,
+      "camera_xy": [
+        720.5,
+        399.3
+      ],
+      "upright_xy": [
+        558.5,
+        319.7
+      ],
+      "peak": 246,
+      "core_size": [
+        2,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 270,
+      "camera_xy": [
+        718.9,
+        386.1
+      ],
+      "upright_xy": [
+        560.1,
+        332.9
+      ],
+      "peak": 251,
+      "core_size": [
+        3,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 271,
+      "camera_xy": [
+        717.5,
+        372.5
+      ],
+      "upright_xy": [
+        561.5,
+        346.5
+      ],
+      "peak": 236,
+      "core_size": [
+        2,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 272,
+      "camera_xy": [
+        715.8,
+        359.0
+      ],
+      "upright_xy": [
+        563.2,
+        360.0
+      ],
+      "peak": 232,
+      "core_size": [
+        2,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 273,
+      "camera_xy": [
+        713.8,
+        346.9
+      ],
+      "upright_xy": [
+        565.2,
+        372.1
+      ],
+      "peak": 247,
+      "core_size": [
+        3,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 274,
+      "camera_xy": [
+        712.1,
+        334.4
+      ],
+      "upright_xy": [
+        566.9,
+        384.6
+      ],
+      "peak": 252,
+      "core_size": [
+        3,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 275,
+      "camera_xy": [
+        709.4,
+        320.8
+      ],
+      "upright_xy": [
+        569.6,
+        398.2
+      ],
+      "peak": 171,
+      "core_size": [
+        2,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 276,
+      "camera_xy": [
+        708.4,
+        308.7
+      ],
+      "upright_xy": [
+        570.6,
+        410.3
+      ],
+      "peak": 210,
+      "core_size": [
+        2,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 277,
+      "camera_xy": [
+        706.4,
+        296.1
+      ],
+      "upright_xy": [
+        572.6,
+        422.9
+      ],
+      "peak": 213,
+      "core_size": [
+        2,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 278,
+      "camera_xy": [
+        704.4,
+        283.7
+      ],
+      "upright_xy": [
+        574.6,
+        435.3
+      ],
+      "peak": 246,
+      "core_size": [
+        2,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 279,
+      "camera_xy": [
+        702.4,
+        271.5
+      ],
+      "upright_xy": [
+        576.6,
+        447.5
+      ],
+      "peak": 244,
+      "core_size": [
+        2,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 280,
+      "camera_xy": [
+        700.6,
+        259.6
+      ],
+      "upright_xy": [
+        578.4,
+        459.4
+      ],
+      "peak": 217,
+      "core_size": [
+        2,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 281,
+      "camera_xy": [
+        699.2,
+        246.8
+      ],
+      "upright_xy": [
+        579.8,
+        472.2
+      ],
+      "peak": 195,
+      "core_size": [
+        2,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 282,
+      "camera_xy": [
+        696.8,
+        235.0
+      ],
+      "upright_xy": [
+        582.2,
+        484.0
+      ],
+      "peak": 252,
+      "core_size": [
+        3,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 283,
+      "camera_xy": [
+        695.1,
+        223.5
+      ],
+      "upright_xy": [
+        583.9,
+        495.5
+      ],
+      "peak": 251,
+      "core_size": [
+        3,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 284,
+      "camera_xy": [
+        693.4,
+        212.0
+      ],
+      "upright_xy": [
+        585.6,
+        507.0
+      ],
+      "peak": 251,
+      "core_size": [
+        2,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 285,
+      "camera_xy": [
+        691.6,
+        199.6
+      ],
+      "upright_xy": [
+        587.4,
+        519.4
+      ],
+      "peak": 229,
+      "core_size": [
+        2,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 286,
+      "camera_xy": [
+        690.5,
+        187.5
+      ],
+      "upright_xy": [
+        588.5,
+        531.5
+      ],
+      "peak": 212,
+      "core_size": [
+        2,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 287,
+      "camera_xy": [
+        688.6,
+        175.3
+      ],
+      "upright_xy": [
+        590.4,
+        543.7
+      ],
+      "peak": 241,
+      "core_size": [
+        2,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 288,
+      "camera_xy": [
+        687.0,
+        165.0
+      ],
+      "upright_xy": [
+        592.0,
+        554.0
+      ],
+      "peak": 237,
+      "core_size": [
+        1,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 289,
+      "camera_xy": [
+        674.3,
+        151.8
+      ],
+      "upright_xy": [
+        604.7,
+        567.2
+      ],
+      "peak": 251,
+      "core_size": [
+        3,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 290,
+      "camera_xy": [
+        670.0,
+        162.0
+      ],
+      "upright_xy": [
+        609.0,
+        557.0
+      ],
+      "peak": 249,
+      "core_size": [
+        3,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 291,
+      "camera_xy": [
+        665.1,
+        173.8
+      ],
+      "upright_xy": [
+        613.9,
+        545.2
+      ],
+      "peak": 251,
+      "core_size": [
+        3,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 292,
+      "camera_xy": [
+        660.5,
+        184.0
+      ],
+      "upright_xy": [
+        618.5,
+        535.0
+      ],
+      "peak": 245,
+      "core_size": [
+        2,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 293,
+      "camera_xy": [
+        655.9,
+        194.7
+      ],
+      "upright_xy": [
+        623.1,
+        524.3
+      ],
+      "peak": 239,
+      "core_size": [
+        3,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 294,
+      "camera_xy": [
+        651.2,
+        206.3
+      ],
+      "upright_xy": [
+        627.8,
+        512.7
+      ],
+      "peak": 247,
+      "core_size": [
+        3,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 295,
+      "camera_xy": [
+        646.5,
+        217.5
+      ],
+      "upright_xy": [
+        632.5,
+        501.5
+      ],
+      "peak": 242,
+      "core_size": [
+        2,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 296,
+      "camera_xy": [
+        641.7,
+        228.9
+      ],
+      "upright_xy": [
+        637.3,
+        490.1
+      ],
+      "peak": 234,
+      "core_size": [
+        3,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 297,
+      "camera_xy": [
+        636.9,
+        240.9
+      ],
+      "upright_xy": [
+        642.1,
+        478.1
+      ],
+      "peak": 245,
+      "core_size": [
+        3,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 298,
+      "camera_xy": [
+        632.1,
+        252.3
+      ],
+      "upright_xy": [
+        646.9,
+        466.7
+      ],
+      "peak": 246,
+      "core_size": [
+        3,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 299,
+      "camera_xy": [
+        627.2,
+        263.9
+      ],
+      "upright_xy": [
+        651.8,
+        455.1
+      ],
+      "peak": 232,
+      "core_size": [
+        3,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 300,
+      "camera_xy": [
+        622.3,
+        274.8
+      ],
+      "upright_xy": [
+        656.7,
+        444.2
+      ],
+      "peak": 219,
+      "core_size": [
+        3,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 301,
+      "camera_xy": [
+        617.1,
+        286.6
+      ],
+      "upright_xy": [
+        661.9,
+        432.4
+      ],
+      "peak": 205,
+      "core_size": [
+        3,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 302,
+      "camera_xy": [
+        612.1,
+        298.1
+      ],
+      "upright_xy": [
+        666.9,
+        420.9
+      ],
+      "peak": 204,
+      "core_size": [
+        3,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 303,
+      "camera_xy": [
+        607.0,
+        310.2
+      ],
+      "upright_xy": [
+        672.0,
+        408.8
+      ],
+      "peak": 198,
+      "core_size": [
+        3,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 304,
+      "camera_xy": [
+        602.1,
+        321.9
+      ],
+      "upright_xy": [
+        676.9,
+        397.1
+      ],
+      "peak": 218,
+      "core_size": [
+        4,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 305,
+      "camera_xy": [
+        599.4,
+        322.6
+      ],
+      "upright_xy": [
+        679.6,
+        396.4
+      ],
+      "peak": 251,
+      "core_size": [
+        6,
+        8
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 306,
+      "camera_xy": [
+        596.5,
+        309.2
+      ],
+      "upright_xy": [
+        682.5,
+        409.8
+      ],
+      "peak": 252,
+      "core_size": [
+        2,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 307,
+      "camera_xy": [
+        595.4,
+        297.5
+      ],
+      "upright_xy": [
+        683.6,
+        421.5
+      ],
+      "peak": 251,
+      "core_size": [
+        2,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 308,
+      "camera_xy": [
+        593.7,
+        283.2
+      ],
+      "upright_xy": [
+        685.3,
+        435.8
+      ],
+      "peak": 203,
+      "core_size": [
+        2,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 309,
+      "camera_xy": [
+        592.4,
+        271.4
+      ],
+      "upright_xy": [
+        686.6,
+        447.6
+      ],
+      "peak": 223,
+      "core_size": [
+        2,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 310,
+      "camera_xy": [
+        590.6,
+        259.8
+      ],
+      "upright_xy": [
+        688.4,
+        459.2
+      ],
+      "peak": 251,
+      "core_size": [
+        2,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 311,
+      "camera_xy": [
+        589.4,
+        248.5
+      ],
+      "upright_xy": [
+        689.6,
+        470.5
+      ],
+      "peak": 251,
+      "core_size": [
+        2,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 312,
+      "camera_xy": [
+        588.1,
+        236.7
+      ],
+      "upright_xy": [
+        690.9,
+        482.3
+      ],
+      "peak": 251,
+      "core_size": [
+        3,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 313,
+      "camera_xy": [
+        577.1,
+        222.6
+      ],
+      "upright_xy": [
+        701.9,
+        496.4
+      ],
+      "peak": 199,
+      "core_size": [
+        3,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 314,
+      "camera_xy": [
+        572.9,
+        234.4
+      ],
+      "upright_xy": [
+        706.1,
+        484.6
+      ],
+      "peak": 220,
+      "core_size": [
+        3,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 315,
+      "camera_xy": [
+        568.5,
+        245.5
+      ],
+      "upright_xy": [
+        710.5,
+        473.5
+      ],
+      "peak": 222,
+      "core_size": [
+        4,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 316,
+      "camera_xy": [
+        564.5,
+        257.9
+      ],
+      "upright_xy": [
+        714.5,
+        461.1
+      ],
+      "peak": 251,
+      "core_size": [
+        4,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 317,
+      "camera_xy": [
+        560.3,
+        268.9
+      ],
+      "upright_xy": [
+        718.7,
+        450.1
+      ],
+      "peak": 248,
+      "core_size": [
+        4,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 318,
+      "camera_xy": [
+        555.6,
+        281.0
+      ],
+      "upright_xy": [
+        723.4,
+        438.0
+      ],
+      "peak": 251,
+      "core_size": [
+        4,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 319,
+      "camera_xy": [
+        551.6,
+        292.2
+      ],
+      "upright_xy": [
+        727.4,
+        426.8
+      ],
+      "peak": 250,
+      "core_size": [
+        4,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 320,
+      "camera_xy": [
+        546.5,
+        304.2
+      ],
+      "upright_xy": [
+        732.5,
+        414.8
+      ],
+      "peak": 228,
+      "core_size": [
+        4,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 321,
+      "camera_xy": [
+        542.3,
+        317.1
+      ],
+      "upright_xy": [
+        736.7,
+        401.9
+      ],
+      "peak": 251,
+      "core_size": [
+        4,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 322,
+      "camera_xy": [
+        537.8,
+        327.8
+      ],
+      "upright_xy": [
+        741.2,
+        391.2
+      ],
+      "peak": 249,
+      "core_size": [
+        3,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 323,
+      "camera_xy": [
+        537.7,
+        324.5
+      ],
+      "upright_xy": [
+        741.3,
+        394.5
+      ],
+      "peak": 252,
+      "core_size": [
+        6,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 324,
+      "camera_xy": [
+        535.2,
+        312.0
+      ],
+      "upright_xy": [
+        743.8,
+        407.0
+      ],
+      "peak": 251,
+      "core_size": [
+        3,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 325,
+      "camera_xy": [
+        534.2,
+        300.2
+      ],
+      "upright_xy": [
+        744.8,
+        418.8
+      ],
+      "peak": 251,
+      "core_size": [
+        3,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 326,
+      "camera_xy": [
+        533.1,
+        287.7
+      ],
+      "upright_xy": [
+        745.9,
+        431.3
+      ],
+      "peak": 251,
+      "core_size": [
+        3,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 327,
+      "camera_xy": [
+        532.1,
+        275.7
+      ],
+      "upright_xy": [
+        746.9,
+        443.3
+      ],
+      "peak": 250,
+      "core_size": [
+        3,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 328,
+      "camera_xy": [
+        531.0,
+        263.3
+      ],
+      "upright_xy": [
+        748.0,
+        455.7
+      ],
+      "peak": 251,
+      "core_size": [
+        3,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 329,
+      "camera_xy": [
+        529.7,
+        251.2
+      ],
+      "upright_xy": [
+        749.3,
+        467.8
+      ],
+      "peak": 250,
+      "core_size": [
+        3,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 330,
+      "camera_xy": [
+        528.2,
+        239.2
+      ],
+      "upright_xy": [
+        750.8,
+        479.8
+      ],
+      "peak": 250,
+      "core_size": [
+        3,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 331,
+      "camera_xy": [
+        527.2,
+        227.4
+      ],
+      "upright_xy": [
+        751.8,
+        491.6
+      ],
+      "peak": 252,
+      "core_size": [
+        3,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 332,
+      "camera_xy": [
+        514.8,
+        235.6
+      ],
+      "upright_xy": [
+        764.2,
+        483.4
+      ],
+      "peak": 251,
+      "core_size": [
+        4,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 333,
+      "camera_xy": [
+        511.1,
+        246.6
+      ],
+      "upright_xy": [
+        767.9,
+        472.4
+      ],
+      "peak": 252,
+      "core_size": [
+        3,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 334,
+      "camera_xy": [
+        506.3,
+        257.6
+      ],
+      "upright_xy": [
+        772.7,
+        461.4
+      ],
+      "peak": 228,
+      "core_size": [
+        3,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 335,
+      "camera_xy": [
+        501.1,
+        268.9
+      ],
+      "upright_xy": [
+        777.9,
+        450.1
+      ],
+      "peak": 200,
+      "core_size": [
+        3,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 336,
+      "camera_xy": [
+        497.2,
+        280.2
+      ],
+      "upright_xy": [
+        781.8,
+        438.8
+      ],
+      "peak": 200,
+      "core_size": [
+        3,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 337,
+      "camera_xy": [
+        485.0,
+        286.4
+      ],
+      "upright_xy": [
+        794.0,
+        432.6
+      ],
+      "peak": 232,
+      "core_size": [
+        5,
+        2
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 338,
+      "camera_xy": [
+        471.5,
+        288.0
+      ],
+      "upright_xy": [
+        807.5,
+        431.0
+      ],
+      "peak": 222,
+      "core_size": [
+        4,
+        1
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 339,
+      "camera_xy": [
+        466.8,
+        285.8
+      ],
+      "upright_xy": [
+        812.2,
+        433.2
+      ],
+      "peak": 252,
+      "core_size": [
+        5,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 340,
+      "camera_xy": [
+        472.7,
+        270.1
+      ],
+      "upright_xy": [
+        806.3,
+        448.9
+      ],
+      "peak": 252,
+      "core_size": [
+        5,
+        8
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 341,
+      "camera_xy": [
+        477.0,
+        258.5
+      ],
+      "upright_xy": [
+        802.0,
+        460.5
+      ],
+      "peak": 252,
+      "core_size": [
+        5,
+        8
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 342,
+      "camera_xy": [
+        482.3,
+        247.2
+      ],
+      "upright_xy": [
+        796.7,
+        471.8
+      ],
+      "peak": 252,
+      "core_size": [
+        5,
+        8
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 343,
+      "camera_xy": [
+        487.9,
+        236.7
+      ],
+      "upright_xy": [
+        791.1,
+        482.3
+      ],
+      "peak": 252,
+      "core_size": [
+        5,
+        8
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 344,
+      "camera_xy": [
+        494.4,
+        226.3
+      ],
+      "upright_xy": [
+        784.6,
+        492.7
+      ],
+      "peak": 252,
+      "core_size": [
+        6,
+        8
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 345,
+      "camera_xy": [
+        501.9,
+        215.8
+      ],
+      "upright_xy": [
+        777.1,
+        503.2
+      ],
+      "peak": 252,
+      "core_size": [
+        7,
+        8
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 346,
+      "camera_xy": [
+        509.6,
+        206.4
+      ],
+      "upright_xy": [
+        769.4,
+        512.6
+      ],
+      "peak": 253,
+      "core_size": [
+        6,
+        8
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 347,
+      "camera_xy": [
+        518.2,
+        197.2
+      ],
+      "upright_xy": [
+        760.8,
+        521.8
+      ],
+      "peak": 252,
+      "core_size": [
+        7,
+        8
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 348,
+      "camera_xy": [
+        526.9,
+        189.1
+      ],
+      "upright_xy": [
+        752.1,
+        529.9
+      ],
+      "peak": 252,
+      "core_size": [
+        7,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 349,
+      "camera_xy": [
+        536.8,
+        180.8
+      ],
+      "upright_xy": [
+        742.2,
+        538.2
+      ],
+      "peak": 252,
+      "core_size": [
+        7,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 350,
+      "camera_xy": [
+        546.1,
+        173.1
+      ],
+      "upright_xy": [
+        732.9,
+        545.9
+      ],
+      "peak": 252,
+      "core_size": [
+        7,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 351,
+      "camera_xy": [
+        556.1,
+        166.1
+      ],
+      "upright_xy": [
+        722.9,
+        552.9
+      ],
+      "peak": 252,
+      "core_size": [
+        7,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 352,
+      "camera_xy": [
+        566.9,
+        159.7
+      ],
+      "upright_xy": [
+        712.1,
+        559.3
+      ],
+      "peak": 252,
+      "core_size": [
+        7,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 353,
+      "camera_xy": [
+        577.9,
+        153.7
+      ],
+      "upright_xy": [
+        701.1,
+        565.3
+      ],
+      "peak": 252,
+      "core_size": [
+        7,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 354,
+      "camera_xy": [
+        589.1,
+        148.1
+      ],
+      "upright_xy": [
+        689.9,
+        570.9
+      ],
+      "peak": 252,
+      "core_size": [
+        7,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 355,
+      "camera_xy": [
+        600.6,
+        143.7
+      ],
+      "upright_xy": [
+        678.4,
+        575.3
+      ],
+      "peak": 252,
+      "core_size": [
+        8,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 356,
+      "camera_xy": [
+        612.4,
+        139.4
+      ],
+      "upright_xy": [
+        666.6,
+        579.6
+      ],
+      "peak": 252,
+      "core_size": [
+        8,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 357,
+      "camera_xy": [
+        624.1,
+        136.2
+      ],
+      "upright_xy": [
+        654.9,
+        582.8
+      ],
+      "peak": 252,
+      "core_size": [
+        8,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 358,
+      "camera_xy": [
+        636.5,
+        133.4
+      ],
+      "upright_xy": [
+        642.5,
+        585.6
+      ],
+      "peak": 252,
+      "core_size": [
+        8,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 359,
+      "camera_xy": [
+        648.9,
+        130.8
+      ],
+      "upright_xy": [
+        630.1,
+        588.2
+      ],
+      "peak": 252,
+      "core_size": [
+        8,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 360,
+      "camera_xy": [
+        661.2,
+        129.5
+      ],
+      "upright_xy": [
+        617.8,
+        589.5
+      ],
+      "peak": 252,
+      "core_size": [
+        8,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 361,
+      "camera_xy": [
+        673.7,
+        128.6
+      ],
+      "upright_xy": [
+        605.3,
+        590.4
+      ],
+      "peak": 252,
+      "core_size": [
+        8,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 362,
+      "camera_xy": [
+        686.4,
+        128.2
+      ],
+      "upright_xy": [
+        592.6,
+        590.8
+      ],
+      "peak": 252,
+      "core_size": [
+        8,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 363,
+      "camera_xy": [
+        698.7,
+        128.6
+      ],
+      "upright_xy": [
+        580.3,
+        590.4
+      ],
+      "peak": 252,
+      "core_size": [
+        8,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 364,
+      "camera_xy": [
+        711.3,
+        130.0
+      ],
+      "upright_xy": [
+        567.7,
+        589.0
+      ],
+      "peak": 252,
+      "core_size": [
+        8,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 365,
+      "camera_xy": [
+        723.7,
+        131.6
+      ],
+      "upright_xy": [
+        555.3,
+        587.4
+      ],
+      "peak": 252,
+      "core_size": [
+        8,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 366,
+      "camera_xy": [
+        735.9,
+        133.9
+      ],
+      "upright_xy": [
+        543.1,
+        585.1
+      ],
+      "peak": 252,
+      "core_size": [
+        8,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 367,
+      "camera_xy": [
+        748.2,
+        137.2
+      ],
+      "upright_xy": [
+        530.8,
+        581.8
+      ],
+      "peak": 252,
+      "core_size": [
+        8,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 368,
+      "camera_xy": [
+        760.0,
+        141.0
+      ],
+      "upright_xy": [
+        519.0,
+        578.0
+      ],
+      "peak": 252,
+      "core_size": [
+        7,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 369,
+      "camera_xy": [
+        771.6,
+        145.5
+      ],
+      "upright_xy": [
+        507.4,
+        573.5
+      ],
+      "peak": 252,
+      "core_size": [
+        8,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 370,
+      "camera_xy": [
+        783.1,
+        150.5
+      ],
+      "upright_xy": [
+        495.9,
+        568.5
+      ],
+      "peak": 252,
+      "core_size": [
+        7,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 371,
+      "camera_xy": [
+        794.0,
+        156.0
+      ],
+      "upright_xy": [
+        485.0,
+        563.0
+      ],
+      "peak": 252,
+      "core_size": [
+        7,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 372,
+      "camera_xy": [
+        805.2,
+        162.4
+      ],
+      "upright_xy": [
+        473.8,
+        556.6
+      ],
+      "peak": 252,
+      "core_size": [
+        7,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 373,
+      "camera_xy": [
+        815.7,
+        169.2
+      ],
+      "upright_xy": [
+        463.3,
+        549.8
+      ],
+      "peak": 252,
+      "core_size": [
+        7,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 374,
+      "camera_xy": [
+        825.9,
+        176.4
+      ],
+      "upright_xy": [
+        453.1,
+        542.6
+      ],
+      "peak": 252,
+      "core_size": [
+        7,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 375,
+      "camera_xy": [
+        835.5,
+        184.6
+      ],
+      "upright_xy": [
+        443.5,
+        534.4
+      ],
+      "peak": 252,
+      "core_size": [
+        6,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 376,
+      "camera_xy": [
+        844.5,
+        192.8
+      ],
+      "upright_xy": [
+        434.5,
+        526.2
+      ],
+      "peak": 252,
+      "core_size": [
+        6,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 377,
+      "camera_xy": [
+        853.4,
+        202.1
+      ],
+      "upright_xy": [
+        425.6,
+        516.9
+      ],
+      "peak": 252,
+      "core_size": [
+        6,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 378,
+      "camera_xy": [
+        861.3,
+        211.2
+      ],
+      "upright_xy": [
+        417.7,
+        507.8
+      ],
+      "peak": 252,
+      "core_size": [
+        6,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 379,
+      "camera_xy": [
+        868.9,
+        221.3
+      ],
+      "upright_xy": [
+        410.1,
+        497.7
+      ],
+      "peak": 251,
+      "core_size": [
+        6,
+        8
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 380,
+      "camera_xy": [
+        875.9,
+        231.9
+      ],
+      "upright_xy": [
+        403.1,
+        487.1
+      ],
+      "peak": 252,
+      "core_size": [
+        5,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 381,
+      "camera_xy": [
+        882.1,
+        242.4
+      ],
+      "upright_xy": [
+        396.9,
+        476.6
+      ],
+      "peak": 252,
+      "core_size": [
+        5,
+        8
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 382,
+      "camera_xy": [
+        887.7,
+        253.7
+      ],
+      "upright_xy": [
+        391.3,
+        465.3
+      ],
+      "peak": 252,
+      "core_size": [
+        4,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 383,
+      "camera_xy": [
+        893.1,
+        265.5
+      ],
+      "upright_xy": [
+        385.9,
+        453.5
+      ],
+      "peak": 251,
+      "core_size": [
+        5,
+        8
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 384,
+      "camera_xy": [
+        897.3,
+        277.0
+      ],
+      "upright_xy": [
+        381.7,
+        442.0
+      ],
+      "peak": 252,
+      "core_size": [
+        5,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 385,
+      "camera_xy": [
+        900.4,
+        288.8
+      ],
+      "upright_xy": [
+        378.6,
+        430.2
+      ],
+      "peak": 252,
+      "core_size": [
+        4,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 386,
+      "camera_xy": [
+        913.0,
+        300.2
+      ],
+      "upright_xy": [
+        366.0,
+        418.8
+      ],
+      "peak": 252,
+      "core_size": [
+        8,
+        7
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 387,
+      "camera_xy": [
+        922.4,
+        285.2
+      ],
+      "upright_xy": [
+        356.6,
+        433.8
+      ],
+      "peak": 195,
+      "core_size": [
+        4,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 388,
+      "camera_xy": [
+        917.5,
+        273.5
+      ],
+      "upright_xy": [
+        361.5,
+        445.5
+      ],
+      "peak": 245,
+      "core_size": [
+        2,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 389,
+      "camera_xy": [
+        913.1,
+        260.9
+      ],
+      "upright_xy": [
+        365.9,
+        458.1
+      ],
+      "peak": 252,
+      "core_size": [
+        3,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 390,
+      "camera_xy": [
+        907.5,
+        249.4
+      ],
+      "upright_xy": [
+        371.5,
+        469.6
+      ],
+      "peak": 251,
+      "core_size": [
+        4,
+        6
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 391,
+      "camera_xy": [
+        902.0,
+        238.0
+      ],
+      "upright_xy": [
+        377.0,
+        481.0
+      ],
+      "peak": 251,
+      "core_size": [
+        3,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 392,
+      "camera_xy": [
+        895.6,
+        226.3
+      ],
+      "upright_xy": [
+        383.4,
+        492.7
+      ],
+      "peak": 230,
+      "core_size": [
+        2,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 393,
+      "camera_xy": [
+        888.1,
+        215.0
+      ],
+      "upright_xy": [
+        390.9,
+        504.0
+      ],
+      "peak": 246,
+      "core_size": [
+        3,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 394,
+      "camera_xy": [
+        880.9,
+        205.0
+      ],
+      "upright_xy": [
+        398.1,
+        514.0
+      ],
+      "peak": 248,
+      "core_size": [
+        3,
+        5
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 395,
+      "camera_xy": [
+        872.6,
+        194.8
+      ],
+      "upright_xy": [
+        406.4,
+        524.2
+      ],
+      "peak": 227,
+      "core_size": [
+        2,
+        3
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 396,
+      "camera_xy": [
+        863.5,
+        185.0
+      ],
+      "upright_xy": [
+        415.5,
+        534.0
+      ],
+      "peak": 219,
+      "core_size": [
+        2,
+        3
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 397,
+      "camera_xy": [
+        854.3,
+        175.7
+      ],
+      "upright_xy": [
+        424.7,
+        543.3
+      ],
+      "peak": 188,
+      "core_size": [
+        3,
+        3
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 398,
+      "camera_xy": [
+        844.7,
+        167.3
+      ],
+      "upright_xy": [
+        434.3,
+        551.7
+      ],
+      "peak": 175,
+      "core_size": [
+        4,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 399,
+      "camera_xy": [
+        834.3,
+        158.7
+      ],
+      "upright_xy": [
+        444.7,
+        560.3
+      ],
+      "peak": 192,
+      "core_size": [
+        3,
+        3
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 400,
+      "camera_xy": [
+        823.3,
+        151.2
+      ],
+      "upright_xy": [
+        455.7,
+        567.8
+      ],
+      "peak": 172,
+      "core_size": [
+        4,
+        3
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 401,
+      "camera_xy": [
+        814.2,
+        141.8
+      ],
+      "upright_xy": [
+        464.8,
+        577.2
+      ],
+      "peak": 156,
+      "core_size": [
+        3,
+        3
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 402,
+      "camera_xy": [
+        801.3,
+        138.0
+      ],
+      "upright_xy": [
+        477.7,
+        581.0
+      ],
+      "peak": 161,
+      "core_size": [
+        4,
+        3
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 403,
+      "camera_xy": [
+        792.0,
+        130.0
+      ],
+      "upright_xy": [
+        487.0,
+        589.0
+      ],
+      "peak": 149,
+      "core_size": [
+        3,
+        1
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 404,
+      "camera_xy": [
+        779.0,
+        124.5
+      ],
+      "upright_xy": [
+        500.0,
+        594.5
+      ],
+      "peak": 139,
+      "core_size": [
+        5,
+        2
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 405,
+      "camera_xy": [
+        766.0,
+        119.5
+      ],
+      "upright_xy": [
+        513.0,
+        599.5
+      ],
+      "peak": 136,
+      "core_size": [
+        3,
+        2
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 406,
+      "camera_xy": [
+        754.2,
+        116.2
+      ],
+      "upright_xy": [
+        524.8,
+        602.8
+      ],
+      "peak": 128,
+      "core_size": [
+        3,
+        2
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 407,
+      "camera_xy": [
+        740.5,
+        113.5
+      ],
+      "upright_xy": [
+        538.5,
+        605.5
+      ],
+      "peak": 121,
+      "core_size": [
+        5,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 408,
+      "camera_xy": [
+        727.6,
+        111.5
+      ],
+      "upright_xy": [
+        551.4,
+        607.5
+      ],
+      "peak": 156,
+      "core_size": [
+        5,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 409,
+      "camera_xy": [
+        715.2,
+        109.5
+      ],
+      "upright_xy": [
+        563.8,
+        609.5
+      ],
+      "peak": 128,
+      "core_size": [
+        4,
+        4
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 410,
+      "camera_xy": [
+        702.0,
+        107.0
+      ],
+      "upright_xy": [
+        577.0,
+        612.0
+      ],
+      "peak": 160,
+      "core_size": [
+        5,
+        1
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 411,
+      "camera_xy": [
+        688.5,
+        107.0
+      ],
+      "upright_xy": [
+        590.5,
+        612.0
+      ],
+      "peak": 150,
+      "core_size": [
+        6,
+        1
+      ],
+      "status": "approximate",
+      "flags": []
+    },
+    {
+      "index": 412,
+      "camera_xy": [
+        668.2,
+        107.6
+      ],
+      "upright_xy": [
+        610.8,
+        611.4
+      ],
+      "peak": 158,
+      "core_size": [
+        4,
+        3
+      ],
+      "status": "approximate",
+      "flags": []
+    }
+  ]
+}

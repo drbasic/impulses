@@ -1,8 +1,9 @@
 #include <stdint.h>
 #include "stm32g0xx.h"
 #include "ws2812_parallel.h"
-#include "console_state.h"
 #include "animation.h"
+#include "flame_geometry.h"
+#include "zigzag_path.h"
 #include "usb_console.h"
 #include <stdio.h>
 
@@ -140,45 +141,143 @@ static void show(void)
     }
 }
 
-static void draw_points(const console_state_t *state)
-{
-    for (uint32_t led = 0; led < LED_COUNT; ++led) {
-        encode(0, led, led == state->red ? 64 : 0, 0, 0);
-        encode(1, led, 0, 0, led == state->blue ? 64 : 0);
-    }
-    show();
-}
-
-static void print_status(const console_state_t *state)
-{
-    char text[80];
-    snprintf(text, sizeof(text), "RED(A7)=%u  BLUE(A6)=%u  [0..%u]\r\n",
-             (unsigned)state->red, (unsigned)state->blue, LED_COUNT - 1u);
-    usb_console_write(text);
-}
-
 static void encode_route(uint16_t position, uint32_t rgb)
 {
     encode(animation_lane(position), animation_index(position),
            (uint8_t)(rgb >> 16), (uint8_t)(rgb >> 8), (uint8_t)rgb);
 }
 
-static void draw_animation(uint32_t elapsed)
+/* Angle in screen coordinates: top=0, right=64, bottom=128, left=192.
+ * Subtracting time rotates the arms clockwise. */
+static uint8_t vortex_angle(int x, int y)
+{
+    unsigned ax = x < 0 ? -x : x, ay = y < 0 ? -y : y;
+    unsigned sum = ax + ay;
+    if (!sum) return 0;
+    unsigned part = ax * 64u / sum;
+    if (y < 0) return x >= 0 ? part : 256u - part;
+    return x >= 0 ? 128u - part : 128u + part;
+}
+
+static unsigned integer_sqrt(unsigned n)
+{
+    unsigned result = 0, bit = 1u << 14;
+    while (bit > n) bit >>= 2;
+    while (bit) {
+        if (n >= result + bit) { n -= result + bit; result = (result >> 1) + bit; }
+        else result >>= 1;
+        bit >>= 2;
+    }
+    return result;
+}
+
+static unsigned fire_wave(uint32_t phase)
+{
+    unsigned p = phase & 255u;
+    return p < 128u ? p * 2u : (255u - p) * 2u;
+}
+
+static uint32_t fire_color(unsigned x, unsigned y, uint32_t elapsed)
+{
+    /* Camera-derived coordinates: y grows downward. Keeping all time
+     * dependence in the same positive phase makes every plume rise. */
+    unsigned column = x / 24u;
+    unsigned phase = (y * 2u + elapsed / 9u + column * 43u) & 255u;
+    unsigned tongue = fire_wave(phase);
+    tongue = tongue > 92u ? (tongue - 92u) * 255u / 162u : 0u;
+    tongue = tongue * tongue / 255u;
+    /* A steady low ember bed at the bottom and fading flame at the top. */
+    unsigned fuel = 100u + y * 155u / 255u;
+    unsigned heat = tongue * fuel / 255u;
+    unsigned embers = y > 190u ? (y - 190u) * 55u / 65u : 0u;
+    if (embers > heat) heat = embers;
+    unsigned red = heat * 32u / 255u;
+    unsigned green = heat > 85u ? (heat - 85u) * 14u / 170u : 0u;
+    unsigned blue = heat > 225u ? (heat - 225u) * 2u / 30u : 0u;
+    return (red << 16) | (green << 8) | blue;
+}
+
+/* Arc ranges follow the measured global contour. Junction pixels are grouped
+ * with the adjacent arc so the gaps stay visible. */
+static bool circle_part(uint16_t p)
+{
+    return p <= 23u || (p >= 129u && p <= 230u) || p >= 339u;
+}
+static bool inner_circle(uint16_t p)
+{
+    return (p >= 129u && p <= 176u) || (p >= 339u && p <= 385u);
+}
+static uint32_t linked_color(uint16_t p, int x, int y, uint32_t elapsed)
+{
+    unsigned tick = elapsed / 14u;
+    unsigned phase;
+    if (circle_part(p)) {
+        phase = (uint8_t)(vortex_angle(x, y) - tick);
+        /* Slowly travel between matched and offset inner/outer colours. */
+        if (inner_circle(p)) phase = (uint8_t)(phase + fire_wave(elapsed / 140u) / 4u);
+    } else {
+        /* Increasing x moves the same wave left to right across the zigzag. */
+        phase = (uint8_t)((unsigned)(x + 128) - tick);
+    }
+    /* Two short, soft-edged flashes separated by unlit sections. */
+    unsigned distance = phase & 127u;
+    if (distance > 64u) distance = 128u - distance;
+    if (distance >= 24u) return 0;
+    unsigned pulse = (24u - distance) * 255u / 24u;
+    pulse = pulse * pulse / 255u;
+    unsigned r = pulse * 28u / 255u;
+    unsigned g = pulse * 8u / 255u;
+    unsigned b = pulse * 32u / 255u;
+    return (r << 16) | (g << 8) | b;
+}
+
+static uint32_t excitation_color(uint16_t p, uint32_t elapsed)
+{
+    uint16_t position = zigzag_progress[p];
+    if (position == ZIGZAG_NONE) return 0;
+    /* Travel across the entire folded path in about 2.6 seconds. The extra
+     * travel allows the tail to disappear cleanly before the next pulse. */
+    int head = (int)(((elapsed % 3250u) * 1024u / 2600u)) - 128;
+    int distance = head - (int)position;
+    if (distance < -22 || distance > 145) return 0;
+    unsigned intensity;
+    if (distance < 0) intensity = (unsigned)(distance + 22) * 255u / 22u;
+    else intensity = (unsigned)(145 - distance) * 255u / 145u;
+    intensity = intensity * intensity / 255u;
+    /* A cool core and diffuse blue-violet tail, deliberately low brightness. */
+    unsigned red = intensity * 14u / 255u;
+    unsigned green = intensity * 23u / 255u;
+    unsigned blue = intensity * 36u / 255u;
+    return (red << 16) | (green << 8) | blue;
+}
+
+static void draw_animation(uint32_t elapsed, char mode)
 {
     for (uint32_t led = 0; led < LED_COUNT; ++led) {
         encode(0, led, 0, 0, 0);
         encode(1, led, 0, 0, 0);
     }
-    /* Independent clocks: one physical pixel per step, no skipped addresses. */
-    static const uint16_t periods[] = {9, 12, 16, 21, 27, 35};
-    static const uint32_t colors[] = {
-        0xc00000u, 0x00c000u, 0x0000c0u,
-        0xc08000u, 0xc000c0u, 0x00c0c0u
-    };
-    for (unsigned point = 0; point < 6; ++point) {
-        uint16_t position = (elapsed / periods[point] +
-                             point * ROUTE_LED_COUNT / 6u) % ROUTE_LED_COUNT;
-        encode_route(position, colors[point]);
+    for (uint16_t p = 0; p < ROUTE_LED_COUNT; ++p) {
+        int x = (int)flame_xy[p][0] - 128;
+        int y = (int)flame_xy[p][1] - 128;
+        unsigned radius = integer_sqrt((unsigned)(x*x + y*y));
+        unsigned glow;
+        if (mode == 'e') {
+            encode_route(p, excitation_color(p, elapsed));
+        } else if (mode == 's') {
+            encode_route(p, linked_color(p, x, y, elapsed));
+        } else if (mode == 'f') {
+            encode_route(p, fire_color(flame_xy[p][0], flame_xy[p][1], elapsed));
+        } else if (mode == 'w') {
+            uint8_t phase = (uint8_t)(vortex_angle(x, y) - elapsed / 9u - radius / 3u);
+            unsigned distance = phase & 127u;
+            if (distance > 64u) distance = 128u - distance;
+            glow = distance < 24u ? (24u - distance) * 255u / 24u : 0u;
+            glow = glow * glow / 255u;
+            encode_route(p, ((glow*20u/255u) << 16) |
+                         ((glow*16u/255u) << 8) | (glow*32u/255u));
+
+        }
     }
     show();
 }
@@ -187,48 +286,40 @@ int main(void)
 {
     init();
     delay_ms(1);
-    console_state_t state = {0, 0};
     uint32_t elapsed = 0;
-    bool automatic = true, was_connected = false;
-    draw_animation(elapsed);
+    char pattern = 'f';
+    bool running = true, was_connected = false;
+    draw_animation(elapsed, pattern);
     usb_console_init();
     uint32_t last_step = usb_console_millis();
     for (;;) {
         usb_console_task();
         bool connected = usb_console_connected();
-        if (connected && !was_connected) {
-            usb_console_write("Six fast points: 9/12/16/21/27/35 ms/pixel, no reflections.\r\n"
-                              "a: animation; space: pause; "
-                              "1/2 red; 3/4 blue (manual); 0: restart; ?: status\r\n");
-        }
+        if (connected && !was_connected)
+            usb_console_write("e excitation; s circle and zigzag; f fire; w vortex; space pause; ? status\r\n");
         was_connected = connected;
         int key;
         while ((key = usb_console_read()) >= 0) {
-            if (key == 'a' || key == '0') {
-                automatic = true;
-                if (key == '0') elapsed = 0;
-                draw_animation(elapsed);
+            if (key == 'e' || key == 's' || key == 'f' || key == 'w') {
+                pattern = (char)key;
+                elapsed = 0;
+                running = true;
+                draw_animation(elapsed, pattern);
                 last_step = usb_console_millis();
             } else if (key == ' ') {
-                automatic = !automatic;
+                running = !running;
                 last_step = usb_console_millis();
-            } else if (key >= '1' && key <= '4') {
-                automatic = false;
-                console_key(&state, (char)key, LED_COUNT);
-                if (state.red >= RED_LED_COUNT) state.red = RED_LED_COUNT - 1;
-                draw_points(&state);
-                print_status(&state);
-            } else if (key == '?') {
-                char message[100];
-                snprintf(message, sizeof(message), "AUTO=%u POINTS=6 STEPS=9,12,16,21,27,35ms\r\n",
-                         automatic);
-                usb_console_write(message);
+            } else if (key != '?') {
+                continue;
             }
+            char message[40];
+            snprintf(message, sizeof(message), "PATTERN=%c RUNNING=%u\r\n", pattern, running);
+            usb_console_write(message);
         }
         uint32_t now = usb_console_millis();
-        if (automatic && (uint32_t)(now - last_step) >= 8u) {
+        if (running && (uint32_t)(now - last_step) >= 35u) {
             elapsed += now - last_step;
-            draw_animation(elapsed);
+            draw_animation(elapsed, pattern);
             last_step = now;
         }
     }

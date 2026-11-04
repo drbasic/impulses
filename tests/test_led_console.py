@@ -21,20 +21,20 @@ class ImmediateKeysTest(unittest.TestCase):
         try:
             self.assertTrue(select.select([controller], [], [], 3)[0])
             self.assertEqual(os.read(controller, 100), b"?")
-            os.write(terminal, b"2341")  # Deliberately no newline.
+            os.write(terminal, b"esfw")  # Deliberately no newline.
             received = b""
             deadline = time.monotonic() + 3
             while len(received) < 4 and time.monotonic() < deadline:
                 if select.select([controller], [], [], .1)[0]:
                     received += os.read(controller, 100)
-            self.assertEqual(received, b"2341")
-            os.write(controller, b"RED(A7)=1  BLUE(A6)=2\r\n")
+            self.assertEqual(received, b"esfw")
+            os.write(controller, b"PATTERN=e RUNNING=1\r\n")
             output = b""
             deadline = time.monotonic() + 3
-            while b"BLUE(A6)=2" not in output and time.monotonic() < deadline:
+            while b"RUNNING=1" not in output and time.monotonic() < deadline:
                 if select.select([terminal], [], [], .1)[0]:
                     output += os.read(terminal, 4096)
-            self.assertIn(b"RED(A7)=1  BLUE(A6)=2", output)
+            self.assertIn(b"PATTERN=e RUNNING=1", output)
             os.write(terminal, b"q")
             self.assertEqual(process.wait(timeout=3), 0)
         finally:

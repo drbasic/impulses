@@ -1,0 +1,271 @@
+{
+  "index_base": 0,
+  "description": "User-confirmed opposite pixels with global contour indices; legacy strip/index retained for traceability.",
+  "pairs": [
+    {
+      "first": 22,
+      "second": 339,
+      "source": "user alignment of two white points",
+      "legacy": {
+        "first": {
+          "strip": "red",
+          "index": 22
+        },
+        "second": {
+          "strip": "blue",
+          "index": 73
+        }
+      }
+    },
+    {
+      "first": 29,
+      "second": 325,
+      "source": "user alignment of two white points",
+      "legacy": {
+        "first": {
+          "strip": "red",
+          "index": 29
+        },
+        "second": {
+          "strip": "blue",
+          "index": 87
+        }
+      }
+    },
+    {
+      "first": 43,
+      "second": 322,
+      "source": "user alignment of two white points",
+      "legacy": {
+        "first": {
+          "strip": "red",
+          "index": 43
+        },
+        "second": {
+          "strip": "blue",
+          "index": 90
+        }
+      }
+    },
+    {
+      "first": 47,
+      "second": 307,
+      "source": "user alignment of two white points",
+      "legacy": {
+        "first": {
+          "strip": "red",
+          "index": 47
+        },
+        "second": {
+          "strip": "blue",
+          "index": 105
+        }
+      }
+    },
+    {
+      "first": 60,
+      "second": 304,
+      "source": "user alignment of two white points",
+      "legacy": {
+        "first": {
+          "strip": "red",
+          "index": 60
+        },
+        "second": {
+          "strip": "blue",
+          "index": 108
+        }
+      }
+    },
+    {
+      "first": 70,
+      "second": 294,
+      "source": "user alignment of two white points",
+      "legacy": {
+        "first": {
+          "strip": "red",
+          "index": 70
+        },
+        "second": {
+          "strip": "blue",
+          "index": 118
+        }
+      }
+    },
+    {
+      "first": 71,
+      "second": 285,
+      "source": "user alignment of two white points",
+      "legacy": {
+        "first": {
+          "strip": "red",
+          "index": 71
+        },
+        "second": {
+          "strip": "blue",
+          "index": 127
+        }
+      }
+    },
+    {
+      "first": 80,
+      "second": 275,
+      "source": "user alignment of two white points",
+      "legacy": {
+        "first": {
+          "strip": "red",
+          "index": 80
+        },
+        "second": {
+          "strip": "blue",
+          "index": 137
+        }
+      }
+    },
+    {
+      "first": 89,
+      "second": 266,
+      "source": "user alignment of two white points",
+      "legacy": {
+        "first": {
+          "strip": "red",
+          "index": 89
+        },
+        "second": {
+          "strip": "blue",
+          "index": 146
+        }
+      }
+    },
+    {
+      "first": 100,
+      "second": 264,
+      "source": "user alignment of two white points",
+      "legacy": {
+        "first": {
+          "strip": "red",
+          "index": 100
+        },
+        "second": {
+          "strip": "blue",
+          "index": 148
+        }
+      }
+    },
+    {
+      "first": 111,
+      "second": 253,
+      "source": "user alignment of two white points",
+      "legacy": {
+        "first": {
+          "strip": "red",
+          "index": 111
+        },
+        "second": {
+          "strip": "blue",
+          "index": 159
+        }
+      }
+    },
+    {
+      "first": 112,
+      "second": 242,
+      "source": "user alignment of two white points",
+      "legacy": {
+        "first": {
+          "strip": "red",
+          "index": 112
+        },
+        "second": {
+          "strip": "blue",
+          "index": 170
+        }
+      }
+    },
+    {
+      "first": 115,
+      "second": 239,
+      "source": "user alignment of two white points",
+      "legacy": {
+        "first": {
+          "strip": "red",
+          "index": 115
+        },
+        "second": {
+          "strip": "blue",
+          "index": 173
+        }
+      }
+    },
+    {
+      "first": 125,
+      "second": 235,
+      "source": "user alignment of two white points",
+      "legacy": {
+        "first": {
+          "strip": "red",
+          "index": 125
+        },
+        "second": {
+          "strip": "blue",
+          "index": 177
+        }
+      }
+    },
+    {
+      "first": 129,
+      "second": 228,
+      "source": "user alignment of two white points",
+      "legacy": {
+        "first": {
+          "strip": "red",
+          "index": 129
+        },
+        "second": {
+          "strip": "blue",
+          "index": 184
+        }
+      }
+    },
+    {
+      "first": 151,
+      "second": 205,
+      "source": "user alignment of two white points",
+      "legacy": {
+        "first": {
+          "strip": "red",
+          "index": 151
+        },
+        "second": {
+          "strip": "blue",
+          "index": 207
+        }
+      }
+    },
+    {
+      "first": 176,
+      "second": 178,
+      "source": "user alignment of two white points",
+      "legacy": {
+        "first": {
+          "strip": "blue",
+          "index": 236
+        },
+        "second": {
+          "strip": "blue",
+          "index": 234
+        }
+      }
+    }
+  ],
+  "numbering": "global_contour_0_412",
+  "pending_legacy_pairs": [
+    {
+      "first_index": 0,
+      "second_index": 53,
+      "status": "strip identity not confirmed; do not apply"
+    }
+  ],
+  "status": "unverified; excluded from correction mapping",
+  "reason": "Strip assignments were inferred from bare index pairs and are not reliable. Global conversions inherit that uncertainty."
+}

@@ -23,17 +23,19 @@ def find_port():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", help="USB Serial port, autodetected by default")
+    parser.add_argument("--log", help="Save controller output, including pixel indices, to a file")
     args = parser.parse_args()
     if not sys.stdin.isatty():
         parser.error("Запусти программу в интерактивном терминале")
     fd = sys.stdin.fileno()
     settings = termios.tcgetattr(fd)
+    log = open(args.log, "a", encoding="utf-8") if args.log else None
     try:
         port = args.port or find_port()
         with serial.Serial(port, 115200, timeout=0, write_timeout=1) as device:
             print(f"Подключено: {port}", flush=True)
-            print("Без Enter: 1/2 красная -/+; 3/4 синяя -/+; "
-                  "0 начало; a анимация; r отражение; пробел пауза; ? индексы; q выход", flush=True)
+            print("Без Enter: e возбуждение; s круг и зигзаг; f огонь; w вихрь; "
+                  "пробел пауза; ? состояние; q выход", flush=True)
             tty.setcbreak(fd)
             device.write(b"?")
             while True:
@@ -42,7 +44,11 @@ def main():
                     data = device.read(max(device.in_waiting, 1))
                     if not data:
                         raise RuntimeError("USB Serial отключён")
-                    sys.stdout.write(data.decode("utf-8", errors="replace"))
+                    decoded = data.decode("utf-8", errors="replace")
+                    if log:
+                        log.write(decoded)
+                        log.flush()
+                    sys.stdout.write(decoded)
                     sys.stdout.flush()
                 if fd in ready:
                     keys = os.read(fd, 64)
@@ -51,7 +57,7 @@ def main():
                     for key in keys:
                         if key in b"qQ":
                             return
-                        if key in b"01234?a ":
+                        if key in b"0123456?acnxpbvhdrlwmfse+- []":
                             device.write(bytes([key]))
     except (OSError, RuntimeError, serial.SerialException) as error:
         print(f"\nОшибка: {error}", file=sys.stderr)
@@ -59,6 +65,8 @@ def main():
     except KeyboardInterrupt:
         pass
     finally:
+        if log:
+            log.close()
         termios.tcsetattr(fd, termios.TCSADRAIN, settings)
         print()
     return 0

@@ -1,0 +1,264 @@
+{
+  "numbering": "global_contour_0_412",
+  "landmarks": [
+    {
+      "index": 0,
+      "description": "самый низ дуги",
+      "source": "user"
+    },
+    {
+      "index": 23,
+      "description": "самая правая часть нижней дуги",
+      "source": "user"
+    },
+    {
+      "index": 24,
+      "description": "переход на горизонтальный участок",
+      "source": "user"
+    },
+    {
+      "index": 28,
+      "description": "первый внутренний угол после перехода с горизонтального участка",
+      "source": "user"
+    },
+    {
+      "index": 37,
+      "description": "верхний излом справа",
+      "source": "user"
+    },
+    {
+      "index": 38,
+      "description": "тот же верхний излом справа, слева",
+      "same_corner_as": 37,
+      "source": "user"
+    },
+    {
+      "indices": [
+        46,
+        47
+      ],
+      "description": "внутренний угол",
+      "source": "user"
+    },
+    {
+      "indices": [
+        54,
+        55
+      ],
+      "description": "верхний излом",
+      "source": "user"
+    },
+    {
+      "indices": [
+        70,
+        71
+      ],
+      "description": "нижний внутренний угол",
+      "source": "user"
+    },
+    {
+      "indices": [
+        94,
+        95
+      ],
+      "description": "верхний излом",
+      "source": "user"
+    },
+    {
+      "indices": [
+        119,
+        120
+      ],
+      "description": "верхний излом",
+      "source": "user"
+    },
+    {
+      "indices": [
+        124,
+        125
+      ],
+      "description": "переход на горизонтальный участок",
+      "source": "user"
+    },
+    {
+      "indices": [
+        112,
+        112
+      ],
+      "description": "внутренний излом; пользователь подтвердил одинаковые номера на двух поверхностях",
+      "source": "user confirmed"
+    },
+    {
+      "indices": [
+        128,
+        129
+      ],
+      "description": "переход на дугу внутри окружности",
+      "source": "user"
+    },
+    {
+      "index": 151,
+      "description": "верхняя часть внутренней дуги, напротив самого высокого излома",
+      "source": "user"
+    },
+    {
+      "index": 176,
+      "description": "правый конец внутренней верхней дуги",
+      "source": "user"
+    },
+    {
+      "index": 177,
+      "description": "переход между внутренней и внешней дугой",
+      "source": "user",
+      "opposite": "правый горизонтальный участок 24–27",
+      "opposite_index": 24
+    },
+    {
+      "index": 178,
+      "description": "начало внешней дуги справа",
+      "source": "user"
+    },
+    {
+      "index": 230,
+      "description": "левый конец внешней верхней дуги",
+      "source": "user"
+    },
+    {
+      "range": [
+        231,
+        235
+      ],
+      "description": "прямой участок после внешней верхней дуги",
+      "source": "user"
+    },
+    {
+      "range": [
+        236,
+        237
+      ],
+      "description": "кусок излома",
+      "source": "user"
+    },
+    {
+      "indices": [
+        237,
+        238
+      ],
+      "description": "внутренний угол",
+      "source": "user"
+    },
+    {
+      "indices": [
+        247,
+        248
+      ],
+      "description": "нижний наружный угол излома",
+      "source": "user"
+    },
+    {
+      "indices": [
+        264,
+        265
+      ],
+      "description": "внутренний угол",
+      "source": "user"
+    },
+    {
+      "indices": [
+        288,
+        289
+      ],
+      "description": "угол",
+      "source": "user"
+    },
+    {
+      "indices": [
+        305,
+        304
+      ],
+      "description": "внутренний угол",
+      "source": "user"
+    },
+    {
+      "indices": [
+        312,
+        313
+      ],
+      "description": "нижний наружный угол",
+      "source": "user"
+    },
+    {
+      "indices": [
+        322,
+        323
+      ],
+      "description": "внутренний угол",
+      "source": "user"
+    },
+    {
+      "indices": [
+        331,
+        332
+      ],
+      "description": "нижний наружный угол",
+      "source": "user"
+    },
+    {
+      "indices": [
+        336,
+        337
+      ],
+      "description": "переход на короткий горизонтальный участок снизу",
+      "source": "user"
+    },
+    {
+      "indices": [
+        338,
+        339
+      ],
+      "description": "переход на дугу внутри справа снизу",
+      "source": "user"
+    },
+    {
+      "index": 362,
+      "description": "на нижней дуге напротив самого нижнего излома",
+      "source": "user"
+    },
+    {
+      "index": 385,
+      "description": "конец дуги",
+      "source": "user"
+    },
+    {
+      "index": 386,
+      "description": "переход между внутренней и наружной дугой слева",
+      "source": "user",
+      "opposite_index": 231
+    },
+    {
+      "index": 387,
+      "description": "начало нижней наружной дуги слева",
+      "source": "user"
+    },
+    {
+      "index": 412,
+      "description": "нижняя точка",
+      "source": "user"
+    },
+    {
+      "index": 205,
+      "description": "верхняя точка наружной верхней дуги, примерно напротив 151",
+      "opposite_index_approx": 151,
+      "source": "user"
+    }
+  ],
+  "physical_dimensions": {
+    "figure_diameter_cm": 26,
+    "wall_thickness_cm": 1,
+    "corner_inner_outer_vertex_separation_cm": 3,
+    "corner_separation_is_approximate": true,
+    "source": "user",
+    "left_arc_gap_cm": 1.5,
+    "right_arc_gap_cm": 2.5
+  }
+}
