@@ -10,6 +10,7 @@
 #include "spectrum.h"
 #include "audio_gate.h"
 #include "mode_controls.h"
+#include "new_scenes.h"
 #include <stdio.h>
 
 #define LED_COUNT BLUE_LED_COUNT
@@ -542,6 +543,9 @@ static void draw_animation(uint32_t elapsed, char mode, unsigned sound_level,
             unsigned light=noise>175u ? (noise-175u)*30u/80u : 0u;
             light=light*light/30u;
             encode_effect(p, ((light/2u)<<16)|((light/5u)<<8)|light);
+        } else if (mode=='l' || mode=='b' || mode=='c' || mode=='z' || mode=='r' || mode=='h') {
+            encode_effect(p,new_scene(mode,circle_part(p),vortex_angle(x,y),radius,
+                                      zigzag_progress[p],flame_xy[p][0],flame_xy[p][1],elapsed));
         } else if (mode == 'w') {
             uint8_t phase = (uint8_t)(vortex_angle(x, y) - ((elapsed % 1000u) * 256u / 1000u) - radius / 3u);
             unsigned distance = phase & 127u;
@@ -607,7 +611,7 @@ int main(void)
         microphone_update();
         bool connected = usb_console_connected();
         if (connected && !was_connected)
-            usb_console_write("1/m music; 2/s circle; 3/f fire; 4/w vortex; 5/a aurora; 6/p ripples; 7/n nebula; +/- next/prev; space pause; ? status; t telemetry\r\n");
+            usb_console_write("1/m music; 2/s circle; 3/f fire; 4/w vortex; 5/a aurora; 6/p ripples; 7/n nebula; 8/l lightning; 9/b pendulum; 0/c collision; z eclipse; r rain; h core; +/- next/prev; space pause; ? status; t telemetry\r\n");
         was_connected = connected;
         bool button_event=mode_button_press(&button,(GPIOB->IDR&(1u<<7))==0u,usb_console_millis());
         for (;;) {

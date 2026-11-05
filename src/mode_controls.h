@@ -2,8 +2,8 @@
 #define MODE_CONTROLS_H
 #include <stdint.h>
 #include <stdbool.h>
-#define MODE_COUNT 7u
-static const char animation_modes[MODE_COUNT]={'m','s','f','w','a','p','n'};
+#define MODE_COUNT 13u
+static const char animation_modes[MODE_COUNT]={'m','s','f','w','a','p','n','l','b','c','z','r','h'};
 static inline bool animation_mode_valid(int key)
 {
     for(unsigned i=0;i<MODE_COUNT;++i) if(key==animation_modes[i]) return true;
@@ -11,7 +11,8 @@ static inline bool animation_mode_valid(int key)
 }
 static inline int animation_mode_command(char current, int key)
 {
-    if(key>='1' && key<='7') return animation_modes[key-'1'];
+    if(key>='1' && key<='9') return animation_modes[key-'1'];
+    if(key=='0') return animation_modes[9];
     if(key=='+' || key=='-') {
         unsigned i=0;
         while(i<MODE_COUNT && animation_modes[i]!=current) ++i;
