@@ -9,6 +9,7 @@
 #include "tempo.h"
 #include "spectrum.h"
 #include "audio_gate.h"
+#include "mode_controls.h"
 #include <stdio.h>
 
 #define LED_COUNT BLUE_LED_COUNT
@@ -201,6 +202,9 @@ static unsigned fire_noise(uint32_t x, uint32_t y)
     return ((a * (256u - fy) + b * fy) >> 16);
 }
 
+static uint32_t fire_audio_start;
+static unsigned fire_audio_power, fire_previous_loud;
+
 static uint32_t fire_color(unsigned x, unsigned y, uint32_t elapsed)
 {
     /* Camera coordinates grow downward: increasing the sampled field's y
@@ -213,8 +217,21 @@ static uint32_t fire_color(unsigned x, unsigned y, uint32_t elapsed)
     heat = heat * (130u + y / 2u) / 257u;
     unsigned embers = y > 200u ? (y - 200u) * 48u / 55u : 0u;
     if (embers > heat) heat = embers;
-    unsigned red = heat * 36u / 255u;
-    unsigned green = heat > 70u ? (heat - 70u) * 16u / 185u : 0u;
+    uint32_t age=elapsed-fire_audio_start;
+    unsigned burst=0;
+    if(fire_audio_power && age<1700u) {
+        int center_y=245-(int)(age*230u/1500u);
+        unsigned center_x=30u+fire_hash(fire_audio_start/100u,7u)%195u;
+        int dx=(int)x-(int)center_x,dy=(int)y-center_y;
+        if(dx<0) dx=-dx;
+        if(dy<0) dy=-dy;
+        if(dx<42 && dy<65) {
+            burst=(42u-(unsigned)dx)*(65u-(unsigned)dy)*fire_audio_power/(42u*65u);
+            if(burst>heat) heat=burst;
+        }
+    }
+    unsigned red = heat * 36u / 255u+burst*16u/255u;
+    unsigned green = (heat > 70u ? (heat - 70u) * 16u / 185u : 0u)+burst*9u/255u;
     unsigned blue = heat > 220u ? (heat - 220u) * 2u / 35u : 0u;
     return (red << 16) | (green << 8) | blue;
 }
@@ -251,26 +268,6 @@ static uint32_t linked_color(uint16_t p, int x, int y, uint32_t elapsed)
     unsigned g = pulse * 8u / 255u;
     unsigned b = pulse * 32u / 255u;
     return (r << 16) | (g << 8) | b;
-}
-
-static uint32_t excitation_color(uint16_t p, uint32_t elapsed)
-{
-    uint16_t position = zigzag_progress[p];
-    if (position == ZIGZAG_NONE) return 0;
-    /* Travel across the entire folded path in about 2.6 seconds. The extra
-     * travel allows the tail to disappear cleanly before the next pulse. */
-    int head = (int)(((elapsed % 3250u) * 1024u / 2600u)) - 128;
-    int distance = head - (int)position;
-    if (distance < -22 || distance > 145) return 0;
-    unsigned intensity;
-    if (distance < 0) intensity = (unsigned)(distance + 22) * 255u / 22u;
-    else intensity = (unsigned)(145 - distance) * 255u / 145u;
-    intensity = intensity * intensity / 255u;
-    /* A cool core and diffuse blue-violet tail, deliberately low brightness. */
-    unsigned red = intensity * 14u / 255u;
-    unsigned green = intensity * 23u / 255u;
-    unsigned blue = intensity * 36u / 255u;
-    return (red << 16) | (green << 8) | blue;
 }
 
 typedef struct { uint32_t start; unsigned power; uint32_t color; unsigned travel; bool burst; } music_pulse_t;
@@ -486,9 +483,27 @@ static uint32_t sound_color(uint16_t p, int x, int y, uint32_t elapsed,
     return (r<<16)|(g<<8)|b;
 }
 
+static uint32_t effect_clock, effect_fraction;
+static unsigned effect_gain;
+static char effect_render_mode;
+static void encode_effect(uint16_t p, uint32_t color)
+{
+    if(effect_render_mode!='m' && effect_render_mode!='f') {
+        unsigned r=((color>>16)&255u)*effect_gain/255u;
+        unsigned g=((color>>8)&255u)*effect_gain/255u;
+        unsigned b=(color&255u)*effect_gain/255u;
+        color=(r<<16)|(g<<8)|b;
+    }
+    encode_route(p,color);
+}
+
 static void draw_animation(uint32_t elapsed, char mode, unsigned sound_level,
                            uint32_t pulse_start, unsigned pulse_power)
 {
+    effect_render_mode=mode;
+    effect_gain=16u+(music_mix>>8)*128u/255u+music_loud/3u;
+    if(effect_gain>255u) effect_gain=255u;
+    if(mode!='m' && mode!='f') elapsed=effect_clock;
     for (uint32_t led = 0; led < LED_COUNT; ++led) {
         encode(0, led, 0, 0, 0);
         encode(1, led, 0, 0, 0);
@@ -499,20 +514,41 @@ static void draw_animation(uint32_t elapsed, char mode, unsigned sound_level,
         unsigned radius = integer_sqrt((unsigned)(x*x + y*y));
         unsigned glow;
         if (mode == 'm') {
-            encode_route(p, sound_color(p, x, y, elapsed, sound_level, pulse_start, pulse_power));
-        } else if (mode == 'e') {
-            encode_route(p, excitation_color(p, elapsed));
+            encode_effect(p, sound_color(p, x, y, elapsed, sound_level, pulse_start, pulse_power));
+
         } else if (mode == 's') {
-            encode_route(p, linked_color(p, x, y, elapsed));
+            encode_effect(p, linked_color(p, x, y, elapsed));
         } else if (mode == 'f') {
-            encode_route(p, fire_color(flame_xy[p][0], flame_xy[p][1], elapsed));
+            encode_effect(p, fire_color(flame_xy[p][0], flame_xy[p][1], elapsed));
+        } else if (mode == 'a') {
+            unsigned noise=fire_noise(flame_xy[p][0]*6u+elapsed/10u,
+                                      flame_xy[p][1]*4u+elapsed/22u);
+            unsigned light=noise>100u ? (noise-100u)*32u/155u : 0u;
+            unsigned hue=fire_wave(flame_xy[p][0]+elapsed/70u);
+            encode_effect(p, ((light*hue/300u)<<16) |
+                         ((light*(255u-hue)/255u)<<8) | (light*3u/4u));
+        } else if (mode == 'p') {
+            unsigned head=(elapsed/18u)%210u;
+            int delta=(int)radius-(int)head;
+            if(delta<0) delta=-delta;
+            unsigned light=delta<18 ? (18u-(unsigned)delta)*32u/18u : 0u;
+            light=light*light/32u;
+            unsigned hue=fire_wave(elapsed/80u);
+            encode_effect(p, ((light*hue/255u)<<16) |
+                         ((light*(255u-hue)/255u)<<8) | light);
+        } else if (mode == 'n') {
+            unsigned noise=fire_noise(flame_xy[p][0]*15u+elapsed/15u,
+                                     flame_xy[p][1]*16u+elapsed/30u);
+            unsigned light=noise>175u ? (noise-175u)*30u/80u : 0u;
+            light=light*light/30u;
+            encode_effect(p, ((light/2u)<<16)|((light/5u)<<8)|light);
         } else if (mode == 'w') {
             uint8_t phase = (uint8_t)(vortex_angle(x, y) - ((elapsed % 1000u) * 256u / 1000u) - radius / 3u);
             unsigned distance = phase & 127u;
             if (distance > 64u) distance = 128u - distance;
             glow = distance < 24u ? (24u - distance) * 255u / 24u : 0u;
             glow = glow * glow / 255u;
-            encode_route(p, ((glow*20u/255u) << 16) |
+            encode_effect(p, ((glow*20u/255u) << 16) |
                          ((glow*16u/255u) << 8) | (glow*32u/255u));
 
         }
@@ -557,6 +593,10 @@ int main(void)
     unsigned pulse_power = 0, previous_level = 0;
     bool running = true, was_connected = false, telemetry = true;
     microphone_init();
+    /* Pushbutton PB7 -> GND; internal pull-up, no external resistor required. */
+    GPIOB->MODER &= ~(3u<<14);
+    GPIOB->PUPDR = (GPIOB->PUPDR & ~(3u<<14)) | (1u<<14);
+    mode_button_t button={0};
     draw_animation(elapsed, pattern, 0, pulse_start, pulse_power);
     usb_console_init();
     uint32_t last_step = usb_console_millis();
@@ -567,13 +607,19 @@ int main(void)
         microphone_update();
         bool connected = usb_console_connected();
         if (connected && !was_connected)
-            usb_console_write("m music; e excitation; s circle and zigzag; f fire; w vortex; space pause; ? status; t telemetry on/off (500ms)\r\n");
+            usb_console_write("1/m music; 2/s circle; 3/f fire; 4/w vortex; 5/a aurora; 6/p ripples; 7/n nebula; +/- next/prev; space pause; ? status; t telemetry\r\n");
         was_connected = connected;
-        int key;
-        while ((key = usb_console_read()) >= 0) {
-            if (key == 'm' || key == 'e' || key == 's' || key == 'f' || key == 'w') {
+        bool button_event=mode_button_press(&button,(GPIOB->IDR&(1u<<7))==0u,usb_console_millis());
+        for (;;) {
+            int key;
+            if(button_event) { key='+';button_event=false; }
+            else key=usb_console_read();
+            if(key<0) break;
+            key=animation_mode_command(pattern,key);
+            if (animation_mode_valid(key)) {
                 pattern = (char)key;
                 elapsed = 0;
+                effect_clock=effect_fraction=0;
                 for (unsigned i=0; i<4u; ++i) music_pulses[i].power = 0;
                 music_last_hit = music_last_clap = music_time = music_phase = 0;
                 music_raw_average = music_previous_raw = music_envelope = music_loud = 0;
@@ -585,6 +631,10 @@ int main(void)
                 music_tempo = (tempo_t){0};
                 music_gate = (audio_gate_t){0};
                 music_onsets = music_claps = 0;
+                fire_audio_power=fire_previous_loud=0;
+                char chosen[24];
+                snprintf(chosen,sizeof(chosen),"SELECTED=%c\r\n",pattern);
+                usb_console_write(chosen);
                 running = true;
                 draw_animation(elapsed, pattern, microphone_level(), pulse_start, pulse_power);
                 last_step = usb_console_millis();
@@ -601,10 +651,23 @@ int main(void)
         }
         uint32_t now = usb_console_millis();
         if (running) {
-            elapsed += now - last_step;
+            uint32_t frame_dt=now-last_step;
+            elapsed += frame_dt;
             last_step = now;
             unsigned current_level = microphone_level();
-            if (pattern == 'm') music_update(elapsed, current_level);
+            music_update(elapsed,current_level);
+            unsigned rate=48u+current_level*3u+music_loud*2u;
+            if(frame_dt>100u) frame_dt=100u;
+            effect_fraction+=frame_dt*rate;
+            effect_clock+=effect_fraction>>8;
+            effect_fraction&=255u;
+            if(pattern=='f') {
+                if(music_loud>35u && music_loud>fire_previous_loud+15u && elapsed-fire_audio_start>200u) {
+                    fire_audio_start=elapsed;
+                    fire_audio_power=100u+music_loud*155u/255u;
+                }
+                fire_previous_loud=music_loud;
+            }
             if (pattern == 'm' && current_level > 28u &&
                 current_level > previous_level + 8u && (uint32_t)(elapsed - pulse_start) > 160u) {
                 pulse_start = elapsed;

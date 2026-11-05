@@ -34,8 +34,9 @@ def main():
         port = args.port or find_port()
         with serial.Serial(port, 115200, timeout=0, write_timeout=1) as device:
             print(f"Подключено: {port}", flush=True)
-            print("Без Enter: m светомузыка; e возбуждение; s круг и зигзаг; f огонь; w вихрь; "
-                  "пробел пауза; ? состояние; t поток параметров; q выход", flush=True)
+            print("Без Enter: 1/m светомузыка; 2/s круг; 3/f огонь; 4/w вихрь; "
+                  "5/a сияние; 6/p кольца; 7/n туман; +/- следующий/предыдущий; "
+                  "пробел пауза; ? состояние; t телеметрия; q выход", flush=True)
             tty.setcbreak(fd)
             device.write(b"?")
             while True:
@@ -57,7 +58,7 @@ def main():
                     for key in keys:
                         if key in b"qQ":
                             return
-                        if key in b"0123456?acnxpbvhdrlwmfset+- []":
+                        if key in b"1234567msfw apn? t+-":
                             device.write(bytes([key]))
     except (OSError, RuntimeError, serial.SerialException) as error:
         print(f"\nОшибка: {error}", file=sys.stderr)
